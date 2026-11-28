@@ -1,0 +1,764 @@
+
+/* =========================================================
+   GELAN FOOTBALL LEAGUE
+   MAIN STYLE
+========================================================= */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    font-family:Arial,Helvetica,sans-serif;
+    background:
+        radial-gradient(circle at top,#12202c 0,#05090d 42%,#020405 100%);
+    color:#fff;
+    overflow-x:hidden;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+button,
+input,
+select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.container{
+    width:min(1100px,94%);
+    margin:auto;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(3,8,12,.88);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.navbar{
+    min-height:64px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    width:min(1100px,94%);
+    margin:auto;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:900;
+    letter-spacing:.5px;
+}
+
+.logo span{
+    opacity:.6;
+}
+
+.menu-btn{
+    width:42px;
+    height:42px;
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:12px;
+    background:rgba(255,255,255,.05);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+}
+
+.menu{
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+
+.menu a{
+    padding:9px 12px;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:700;
+    opacity:.8;
+}
+
+.menu a:hover,
+.menu a.active{
+    background:rgba(255,255,255,.08);
+    opacity:1;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+    padding:55px 0 30px;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:clamp(32px,8vw,65px);
+    font-weight:950;
+    letter-spacing:-2px;
+}
+
+.hero p{
+    margin-top:10px;
+    opacity:.62;
+    font-size:14px;
+    line-height:1.6;
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+section{
+    padding:24px 0;
+}
+
+.section-title{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:14px;
+}
+
+.section-title h2{
+    font-size:20px;
+    font-weight:900;
+}
+
+.section-title p{
+    font-size:11px;
+    opacity:.5;
+}
+
+
+/* =========================================================
+   QUICK ACCESS
+========================================================= */
+
+.quick-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+}
+
+.quick-card{
+    min-height:90px;
+    padding:15px;
+    border-radius:16px;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.08);
+    transition:.2s ease;
+}
+
+.quick-card:active{
+    transform:scale(.98);
+}
+
+.quick-icon{
+    font-size:25px;
+    margin-bottom:8px;
+}
+
+.quick-card h3{
+    font-size:14px;
+    font-weight:800;
+}
+
+.quick-card p{
+    margin-top:4px;
+    font-size:11px;
+    opacity:.55;
+}
+
+
+/* =========================================================
+   GENERAL CARDS
+========================================================= */
+
+.card,
+.result-card,
+.upcoming-card,
+.live-card{
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:17px;
+    box-shadow:0 8px 25px rgba(0,0,0,.2);
+}
+
+
+/* =========================================================
+   UPCOMING
+========================================================= */
+
+.upcoming-card{
+    padding:16px;
+    margin-bottom:12px;
+}
+
+.match-type{
+    display:inline-block;
+    padding:5px 8px;
+    border-radius:7px;
+    background:rgba(255,255,255,.07);
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:.5px;
+}
+
+.upcoming-teams{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:8px;
+    margin:15px 0;
+}
+
+.upcoming-team{
+    font-size:14px;
+    font-weight:800;
+}
+
+.upcoming-team:last-child{
+    text-align:right;
+}
+
+.vs{
+    font-size:10px;
+    opacity:.45;
+    font-weight:900;
+}
+
+.match-date,
+.match-time{
+    font-size:11px;
+    opacity:.6;
+    margin-top:5px;
+}
+
+
+/* =========================================================
+   LIVE MATCH
+========================================================= */
+
+.live-card{
+    padding:18px;
+    text-align:center;
+}
+
+.live-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.live-badge{
+    padding:5px 9px;
+    border-radius:8px;
+    background:rgba(255,60,60,.12);
+    font-size:10px;
+    font-weight:900;
+}
+
+.live-type{
+    font-size:10px;
+    opacity:.55;
+}
+
+.live-clock{
+    margin:16px 0 12px;
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+.live-teams{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:10px;
+}
+
+.live-team{
+    font-size:14px;
+    font-weight:800;
+}
+
+.live-score{
+    font-size:28px;
+    font-weight:950;
+}
+
+.live-score span{
+    opacity:.45;
+    margin:0 3px;
+}
+
+.live-scorer,
+.live-motm{
+    margin-top:12px;
+    padding-top:10px;
+    border-top:1px solid rgba(255,255,255,.07);
+    font-size:12px;
+}
+
+
+/* =========================================================
+   NORMAL RESULTS
+========================================================= */
+
+.result-card{
+    padding:15px;
+    margin-bottom:12px;
+}
+
+.result-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:13px;
+}
+
+.result-type{
+    padding:5px 8px;
+    border-radius:7px;
+    background:rgba(255,255,255,.07);
+    font-size:9px;
+    font-weight:900;
+}
+
+.result-date{
+    font-size:10px;
+    opacity:.5;
+}
+
+.result-teams{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:8px;
+}
+
+.result-team{
+    font-size:13px;
+    font-weight:800;
+}
+
+.result-team:last-child{
+    text-align:right;
+}
+
+.result-score{
+    font-size:23px;
+    font-weight:950;
+}
+
+.result-score span{
+    opacity:.4;
+    margin:0 3px;
+}
+
+
+/* =========================================================
+   FRIENDLY RESULTS MAIN CARD
+========================================================= */
+
+.friendly-main-card{
+    width:100%;
+    min-height:76px;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:14px;
+    margin:10px 0 14px;
+    border-radius:17px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(20,31,41,.98),
+            rgba(7,12,17,.98)
+        );
+    border:1px solid rgba(255,255,255,.10);
+    box-shadow:0 8px 25px rgba(0,0,0,.25);
+    cursor:pointer;
+    user-select:none;
+    -webkit-tap-highlight-color:transparent;
+    transition:
+        transform .18s ease,
+        border-color .18s ease;
+}
+
+.friendly-main-card:active{
+    transform:scale(.985);
+}
+
+.friendly-main-icon{
+    width:47px;
+    height:47px;
+    min-width:47px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:14px;
+    background:rgba(255,255,255,.07);
+    font-size:24px;
+}
+
+.friendly-main-info{
+    flex:1;
+}
+
+.friendly-main-info h3{
+    margin:0;
+    font-size:16px;
+    font-weight:900;
+}
+
+.friendly-main-info p{
+    margin:4px 0 0;
+    font-size:11px;
+    opacity:.55;
+}
+
+.friendly-main-arrow{
+    width:28px;
+    height:28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:27px;
+    opacity:.65;
+    transition:transform .25s ease;
+}
+
+
+/* =========================================================
+   FRIENDLY RESULTS CONTENT
+========================================================= */
+
+.friendly-results-content{
+    width:100%;
+    animation:friendlyResultsOpen .22s ease;
+}
+
+.friendly-results-content[hidden]{
+    display:none !important;
+}
+
+@keyframes friendlyResultsOpen{
+    from{
+        opacity:0;
+        transform:translateY(-5px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+/* =========================================================
+   FRIENDLY DATE
+========================================================= */
+
+.friendly-date-group{
+    margin:0 0 20px;
+}
+
+.friendly-date-heading{
+    margin:0 3px 10px;
+    padding:7px 0;
+    font-size:13px;
+    font-weight:900;
+    opacity:.88;
+}
+
+
+/* =========================================================
+   FRIENDLY MATCH LIST
+========================================================= */
+
+.friendly-match-list{
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+}
+
+
+/* =========================================================
+   EACH FRIENDLY MATCH = SEPARATE CARD
+========================================================= */
+
+.friendly-result-card{
+    width:100%;
+    padding:15px;
+    border-radius:16px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.025)
+        );
+    border:1px solid rgba(255,255,255,.085);
+    box-shadow:0 6px 18px rgba(0,0,0,.18);
+}
+
+.friendly-result-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:14px;
+}
+
+.friendly-badge{
+    display:inline-flex;
+    align-items:center;
+    padding:5px 8px;
+    border-radius:7px;
+    background:rgba(255,255,255,.07);
+    font-size:9px;
+    font-weight:950;
+    letter-spacing:.3px;
+}
+
+.friendly-time{
+    font-size:10px;
+    opacity:.5;
+}
+
+.friendly-result-teams{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:8px;
+}
+
+.friendly-team{
+    font-size:13px;
+    line-height:1.35;
+    font-weight:850;
+}
+
+.friendly-team:last-child{
+    text-align:right;
+}
+
+.friendly-score{
+    white-space:nowrap;
+    font-size:23px;
+    font-weight:950;
+}
+
+.friendly-score span{
+    margin:0 3px;
+    opacity:.4;
+}
+
+
+/* =========================================================
+   SCORERS
+========================================================= */
+
+.result-scorers{
+    margin-top:13px;
+    padding-top:11px;
+    border-top:1px solid rgba(255,255,255,.07);
+}
+
+.result-section-title{
+    margin-bottom:7px;
+    font-size:10px;
+    font-weight:900;
+    opacity:.55;
+}
+
+.scorer-line{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:5px;
+    margin:5px 0;
+    font-size:11px;
+}
+
+.scorer-player{
+    font-weight:750;
+}
+
+.scorer-team{
+    font-size:9px;
+    opacity:.5;
+}
+
+.goal-minute{
+    font-size:9px;
+    opacity:.6;
+}
+
+.no-scorer{
+    margin-top:12px;
+    padding-top:10px;
+    border-top:1px solid rgba(255,255,255,.07);
+    font-size:10px;
+    opacity:.45;
+}
+
+
+/* =========================================================
+   MAN OF THE MATCH
+========================================================= */
+
+.result-motm{
+    margin-top:11px;
+    padding-top:10px;
+    border-top:1px solid rgba(255,255,255,.07);
+    font-size:11px;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-state{
+    padding:25px 15px;
+    text-align:center;
+    border-radius:16px;
+    background:rgba(255,255,255,.035);
+    border:1px dashed rgba(255,255,255,.09);
+}
+
+.empty-icon{
+    font-size:28px;
+    margin-bottom:8px;
+}
+
+.empty-state h3{
+    font-size:14px;
+    margin-bottom:5px;
+}
+
+.empty-state p{
+    font-size:11px;
+    opacity:.5;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.btn{
+    border:0;
+    border-radius:11px;
+    padding:10px 14px;
+    background:rgba(255,255,255,.08);
+    color:#fff;
+    font-weight:800;
+    font-size:12px;
+}
+
+.btn:active{
+    transform:scale(.97);
+}
+
+.btn-primary{
+    background:#fff;
+    color:#05090d;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer{
+    padding:35px 0 25px;
+    text-align:center;
+    opacity:.45;
+    font-size:11px;
+}
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+@media(max-width:700px){
+
+    .menu{
+        display:none;
+        position:absolute;
+        top:64px;
+        left:3%;
+        right:3%;
+        padding:10px;
+        flex-direction:column;
+        align-items:stretch;
+        border-radius:15px;
+        background:rgba(4,9,13,.97);
+        border:1px solid rgba(255,255,255,.09);
+        box-shadow:0 15px 35px rgba(0,0,0,.4);
+    }
+
+    .menu.show{
+        display:flex;
+    }
+
+    .menu a{
+        padding:12px;
+    }
+}
+
+
+@media(min-width:701px){
+
+    .menu-btn{
+        display:none;
+    }
+
+    .friendly-match-list{
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .quick-grid{
+        grid-template-columns:repeat(4,1fr);
+    }
+}

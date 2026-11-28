@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Gelan FL | Legends</title>
+
+<meta name="description"
+content="Gelan Football League Legends teams.">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* =========================================================
+   LEGENDS TEAM GRID
+========================================================= */
+
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+}
+
+
+/* TEAM BOX */
+
+.team-card{
+    cursor:pointer;
+    text-align:center;
+    padding:25px 15px;
+    border-radius:24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.018)
+        );
+
+    border:1px solid rgba(255,255,255,.09);
+
+    transition:.25s ease;
+
+    min-height:190px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+
+.team-card:hover{
+    transform:translateY(-5px);
+
+    border-color:
+        rgba(0,255,157,.5);
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.25),
+        0 0 25px rgba(0,255,157,.08);
+}
+
+
+.team-card.selected{
+    border-color:#00ff9d;
+
+    box-shadow:
+        0 0 30px rgba(0,255,157,.15);
+}
+
+
+.team-logo{
+    width:76px;
+    height:76px;
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:42px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,255,157,.15),
+            rgba(0,150,255,.08)
+        );
+
+    border:1px solid
+        rgba(0,255,157,.2);
+
+    margin-bottom:15px;
+}
+
+
+.team-card h3{
+    margin:0;
+    font-size:20px;
+}
+
+
+.team-card p{
+    margin:8px 0 0;
+
+    color:#89969c;
+
+    font-size:12px;
+
+    font-weight:700;
+}
+
+
+/* =========================================================
+   COMING SOON BOX
+========================================================= */
+
+#legendInfo{
+    display:none;
+
+    margin-top:30px;
+
+    animation:
+        legendAppear .3s ease;
+}
+
+
+#legendInfo.show{
+    display:block;
+}
+
+
+@keyframes legendAppear{
+
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+.legend-panel{
+
+    text-align:center;
+
+    padding:30px 20px;
+
+    border-radius:25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.018)
+        );
+
+    border:1px solid
+        rgba(0,255,157,.18);
+
+    box-shadow:
+        0 20px 60px
+        rgba(0,0,0,.25);
+}
+
+
+.legend-panel-icon{
+
+    width:70px;
+    height:70px;
+
+    margin:0 auto 15px;
+
+    border-radius:20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:36px;
+
+    background:
+        rgba(0,255,157,.1);
+
+    border:1px solid
+        rgba(0,255,157,.2);
+}
+
+
+.legend-panel h2{
+    margin:0;
+}
+
+
+.legend-panel p{
+
+    margin-top:10px;
+
+    color:#89969c;
+
+    font-size:14px;
+
+    line-height:1.6;
+}
+
+
+.close-legend{
+
+    margin-top:20px;
+
+    padding:12px 22px;
+
+    border:0;
+
+    border-radius:13px;
+
+    background:
+        rgba(255,255,255,.06);
+
+    color:#fff;
+
+    font-weight:800;
+
+    cursor:pointer;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:600px){
+
+    .team-grid{
+
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+
+        gap:12px;
+
+    }
+
+
+    .team-card{
+
+        min-height:155px;
+
+        padding:18px 8px;
+
+    }
+
+
+    .team-logo{
+
+        width:62px;
+        height:62px;
+
+        font-size:32px;
+
+    }
+
+
+    .team-card h3{
+
+        font-size:16px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="topbar">
+
+
+    <div class="logo">
+
+        <span class="logo-ball">
+            ⚽
+        </span>
+
+        <span>
+            GELAN <b>FL</b>
+        </span>
+
+    </div>
+
+
+    <button
+        class="menu-btn"
+        id="menuBtn">
+
+        ☰
+
+    </button>
+
+
+    <nav
+        class="nav"
+        id="mainNav">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="academy.html">
+            Academy
+        </a>
+
+        <a href="legends.html"
+           class="active">
+
+            Legends
+
+        </a>
+
+        <a href="team.html">
+            Teams
+        </a>
+
+        <a href="admin.html">
+            Admin
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<main class="page-container">
+
+
+<section
+    class="hero"
+    style="
+    min-height:400px;
+    margin-left:-5%;
+    margin-right:-5%;
+    ">
+
+
+    <div class="hero-content">
+
+
+        <div class="badge">
+            🏆 GELAN FL LEGENDS
+        </div>
+
+
+        <h1>
+
+            LEGENDS
+
+            <span>
+                8 TEAMS • ONE LEAGUE
+            </span>
+
+        </h1>
+
+
+        <p>
+            Select a team to view its
+            Legends squad.
+        </p>
+
+
+    </div>
+
+</section>
+
+
+
+<section class="section">
+
+
+    <div class="section-title">
+
+        <span>
+            GELAN FL
+        </span>
+
+        <h2>
+            Legends Teams
+        </h2>
+
+    </div>
+
+
+
+    <!-- 8 BIG TEAM BOXES -->
+
+    <div
+        id="teamGrid"
+        class="team-grid">
+
+    </div>
+
+
+
+    <!-- APPEARS ONLY AFTER TOUCHING A TEAM -->
+
+    <div
+        id="legendInfo">
+
+    </div>
+
+
+</section>
+
+
+
+<section class="section">
+
+
+    <div class="section-title">
+
+        <span>
+            LEGENDS
+        </span>
+
+        <h2>
+            Competition
+        </h2>
+
+    </div>
+
+
+    <div class="info-grid">
+
+
+        <div class="info-card">
+
+            <div class="info-icon">
+                🏆
+            </div>
+
+            <h3>
+                Experience
+            </h3>
+
+            <p>
+                Follow the Legends
+                competition.
+            </p>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <div class="info-icon">
+                ⚡
+            </div>
+
+            <h3>
+                Action
+            </h3>
+
+            <p>
+                Follow fixtures and
+                match results.
+            </p>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <div class="info-icon">
+                ⭐
+            </div>
+
+            <h3>
+                Players
+            </h3>
+
+            <p>
+                Legends player lists
+                will be added later.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+
+<footer>
+
+
+    <div class="footer-logo">
+        ⚽ GELAN FL
+    </div>
+
+
+    <p>
+        Gelan Football League — Legends
+    </p>
+
+
+    <p class="copyright">
+        © 2026 Gelan FL
+    </p>
+
+
+</footer>
+
+
+
+<script src="script.js"></script>
+
+
+<script>
+
+/* =========================================================
+   LEGENDS TEAMS
+========================================================= */
+
+
+const legendsTeams = {
+
+    Royal: "👑",
+
+    Eagle: "🦅",
+
+    Dream: "⭐",
+
+    OSELLEOS: "🔥",
+
+    Horizon: "🌅",
+
+    Alpha: "⚡",
+
+    Winger: "⚽",
+
+    Redfox: "🦊"
+
+};
+
+
+
+/* =========================================================
+   SAFETY
+========================================================= */
+
+function safeLegend(value){
+
+    return String(value ?? "")
+
+        .replace(/&/g,"&amp;")
+
+        .replace(/</g,"&lt;")
+
+        .replace(/>/g,"&gt;")
+
+        .replace(/"/g,"&quot;")
+
+        .replace(/'/g,"&#039;");
+
+}
+
+
+
+/* =========================================================
+   CREATE TEAM BOXES
+========================================================= */
+
+function renderLegendTeams(){
+
+    const grid =
+        document.getElementById(
+            "teamGrid"
+        );
+
+
+    if(!grid) return;
+
+
+    grid.innerHTML =
+
+        Object.keys(legendsTeams)
+
+        .map(function(name){
+
+            return `
+
+                <div
+
+                    class="team-card"
+
+                    data-team="${safeLegend(name)}"
+
+                    onclick="
+                        showLegendTeam(
+                            '${name}'
+                        )
+                    "
+
+                >
+
+                    <div class="team-logo">
+
+                        ${legendsTeams[name]}
+
+                    </div>
+
+
+                    <h3>
+
+                        ${safeLegend(name)}
+
+                    </h3>
+
+
+                    <p>
+
+                        Tap to view team
+
+                    </p>
+
+                </div>
+
+            `;
+
+        })
+
+        .join("");
+
+}
+
+
+
+/* =========================================================
+   SHOW TEAM
+========================================================= */
+
+function showLegendTeam(name){
+
+    const box =
+        document.getElementById(
+            "legendInfo"
+        );
+
+
+    if(!box) return;
+
+
+    box.innerHTML = `
+
+        <div class="legend-panel">
+
+            <div
+                class="legend-panel-icon"
+            >
+
+                ${legendsTeams[name]}
+
+            </div>
+
+
+            <h2>
+
+                ${safeLegend(name)}
+
+            </h2>
+
+
+            <p>
+
+                Legends players for
+                <strong>
+                    ${safeLegend(name)}
+                </strong>
+                will be added soon.
+
+            </p>
+
+
+            <button
+
+                class="close-legend"
+
+                onclick="
+                    closeLegendTeam()
+                "
+
+            >
+
+                ✕ CLOSE
+
+            </button>
+
+        </div>
+
+    `;
+
+
+    box.classList.add("show");
+
+
+    document
+        .querySelectorAll(
+            ".team-card"
+        )
+        .forEach(function(card){
+
+            card.classList.toggle(
+
+                "selected",
+
+                card.dataset.team === name
+
+            );
+
+        });
+
+
+    box.scrollIntoView({
+
+        behavior:"smooth",
+
+        block:"start"
+
+    });
+
+}
+
+
+
+/* =========================================================
+   CLOSE
+========================================================= */
+
+function closeLegendTeam(){
+
+    const box =
+        document.getElementById(
+            "legendInfo"
+        );
+
+
+    box.classList.remove("show");
+
+
+    document
+        .querySelectorAll(
+            ".team-card"
+        )
+        .forEach(function(card){
+
+            card.classList.remove(
+                "selected"
+            );
+
+        });
+
+}
+
+
+
+/* =========================================================
+   START
+========================================================= */
+
+document.addEventListener(
+
+    "DOMContentLoaded",
+
+    function(){
+
+        renderLegendTeams();
+
+    }
+
+);
+
+</script>
+
+
+</body>
+
+</html>

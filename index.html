@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gelan FL | Gelan Football League</title>
+
+<meta
+name="description"
+content="Gelan Football League — Academy, Legends and Friendly football competition."
+>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* =========================================================
+   GELAN FL — CLEAN HOME PAGE
+========================================================= */
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    overflow-x:hidden;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.gfl-header{
+    height:72px;
+    width:100%;
+
+    padding:0 24px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    background:#02090c;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+    position:relative;
+    z-index:9999;
+}
+
+.gfl-logo{
+    display:flex;
+    align-items:center;
+    gap:9px;
+
+    color:#fff !important;
+    text-decoration:none !important;
+
+    font-size:25px;
+    font-weight:900;
+}
+
+.gfl-logo span{
+    color:#fff !important;
+}
+
+.gfl-logo b{
+    color:#00ff9d !important;
+}
+
+.gfl-menu-btn{
+    display:none;
+
+    width:46px;
+    height:46px;
+
+    padding:0;
+    margin:0;
+
+    border:0;
+    background:transparent;
+
+    color:#fff;
+
+    font-size:34px;
+    line-height:46px;
+
+    cursor:pointer;
+}
+
+.gfl-nav{
+    display:flex;
+    align-items:center;
+    gap:24px;
+}
+
+.gfl-nav a{
+    color:#aebbc0 !important;
+
+    text-decoration:none !important;
+
+    font-size:14px;
+    font-weight:800;
+
+    padding:8px 0;
+}
+
+.gfl-nav a:hover,
+.gfl-nav a.active{
+    color:#00ff9d !important;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.gfl-hero{
+    width:100%;
+
+    min-height:570px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    padding:55px 20px 45px;
+
+    position:relative;
+
+    background:
+        radial-gradient(
+            circle at 50% 42%,
+            rgba(0,255,157,.08),
+            transparent 38%
+        );
+}
+
+.gfl-hero-inner{
+    width:100%;
+    max-width:780px;
+
+    position:relative;
+    z-index:2;
+}
+
+.gfl-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    margin-bottom:18px;
+
+    color:#dce5e7;
+
+    font-size:16px;
+    font-weight:700;
+}
+
+.gfl-badge span{
+    color:#00ff9d;
+}
+
+.gfl-hero h1{
+    margin:0;
+
+    color:#fff;
+
+    font-size:clamp(48px,9vw,76px);
+
+    line-height:1.02;
+
+    font-weight:950;
+
+    letter-spacing:-2px;
+}
+
+.gfl-hero h1 span{
+    display:block;
+
+    margin-top:9px;
+
+    color:#00ff9d;
+
+    font-size:.72em;
+
+    letter-spacing:5px;
+}
+
+.gfl-hero-text{
+    max-width:600px;
+
+    margin:25px auto 0;
+
+    color:#9caeb3;
+
+    font-size:17px;
+
+    line-height:1.7;
+}
+
+.gfl-hero-buttons{
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    gap:12px;
+
+    margin-top:28px;
+}
+
+.gfl-hero-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    min-width:145px;
+
+    padding:13px 20px;
+
+    border-radius:13px;
+
+    text-decoration:none !important;
+
+    font-weight:900;
+    font-size:13px;
+
+    cursor:pointer;
+}
+
+.gfl-hero-btn.primary{
+    color:#00140d !important;
+
+    background:#00ff9d;
+}
+
+.gfl-hero-btn.secondary{
+    color:#fff !important;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.12);
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.gfl-container{
+    width:100%;
+    max-width:1050px;
+
+    margin:0 auto;
+
+    padding:0 22px 70px;
+}
+
+
+/* =========================================================
+   SECTION HEADING
+========================================================= */
+
+.gfl-section{
+    margin-top:42px;
+}
+
+.gfl-section-head{
+    margin-bottom:17px;
+}
+
+.gfl-kicker{
+    display:block;
+
+    margin-bottom:6px;
+
+    color:#00ff9d;
+
+    font-size:10px;
+    font-weight:900;
+
+    letter-spacing:3px;
+}
+
+.gfl-section-head h2{
+    margin:0;
+
+    color:#fff;
+
+    font-size:30px;
+
+    line-height:1.15;
+
+    font-weight:900;
+}
+
+.gfl-section-head p{
+    margin:7px 0 0;
+
+    color:#77898f;
+
+    font-size:13px;
+}
+
+
+/* =========================================================
+   QUICK ACCESS
+========================================================= */
+
+.gfl-quick-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,minmax(0,1fr));
+
+    gap:12px;
+}
+
+.gfl-quick-card{
+    min-height:135px;
+
+    padding:19px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(12,31,39,.96),
+            rgba(5,19,25,.96)
+        );
+
+    border:1px solid rgba(255,255,255,.09);
+
+    border-radius:19px;
+
+    text-decoration:none !important;
+
+    transition:
+        transform .16s ease,
+        border-color .16s ease,
+        box-shadow .16s ease;
+
+    cursor:pointer;
+}
+
+.gfl-quick-card:hover{
+    transform:translateY(-3px);
+
+    border-color:rgba(0,255,157,.35);
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.25);
+}
+
+.gfl-quick-card:active{
+    transform:scale(.97);
+}
+
+.gfl-quick-icon{
+    font-size:28px;
+
+    margin-bottom:11px;
+}
+
+.gfl-quick-card h3{
+    margin:0 0 5px;
+
+    color:#fff;
+
+    font-size:16px;
+    font-weight:900;
+}
+
+.gfl-quick-card p{
+    margin:0;
+
+    color:#7f9197;
+
+    font-size:11px;
+
+    line-height:1.45;
+}
+
+
+/* =========================================================
+   CONTENT CARD
+========================================================= */
+
+.gfl-content-card{
+    width:100%;
+
+    min-height:110px;
+
+    padding:18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(10,29,37,.94),
+            rgba(5,18,24,.94)
+        );
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:21px;
+}
+
+
+/* =========================================================
+   LIVE
+========================================================= */
+
+.gfl-live-card{
+    border-color:rgba(255,65,75,.22);
+}
+
+.gfl-live-label{
+    display:flex;
+    align-items:center;
+
+    gap:8px;
+
+    margin-bottom:14px;
+
+    color:#ff6068;
+
+    font-size:10px;
+    font-weight:900;
+
+    letter-spacing:3px;
+}
+
+.gfl-live-dot{
+    width:8px;
+    height:8px;
+
+    border-radius:50%;
+
+    background:#ff414b;
+
+    box-shadow:
+        0 0 12px rgba(255,65,75,.8);
+}
+
+
+/* =========================================================
+   EMPTY STATES
+========================================================= */
+
+.gfl-empty{
+    min-height:120px;
+
+    display:flex;
+    flex-direction:column;
+
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    padding:20px;
+}
+
+.gfl-empty-icon{
+    font-size:38px;
+
+    margin-bottom:8px;
+}
+
+.gfl-empty h3{
+    margin:0 0 5px;
+
+    color:#fff;
+
+    font-size:18px;
+}
+
+.gfl-empty p{
+    margin:0;
+
+    color:#74878d;
+
+    font-size:12px;
+}
+
+
+/* =========================================================
+   COMPETITION CARDS
+========================================================= */
+
+.gfl-competition-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,minmax(0,1fr));
+
+    gap:13px;
+}
+
+.gfl-competition-card{
+    min-height:170px;
+
+    padding:23px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(10,29,37,.95),
+            rgba(5,18,24,.95)
+        );
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:21px;
+
+    text-decoration:none !important;
+
+    transition:
+        transform .16s ease,
+        border-color .16s ease;
+}
+
+.gfl-competition-card:hover{
+    transform:translateY(-3px);
+
+    border-color:rgba(0,255,157,.35);
+}
+
+.gfl-competition-card:active{
+    transform:scale(.975);
+}
+
+.gfl-competition-icon{
+    font-size:36px;
+
+    margin-bottom:13px;
+}
+
+.gfl-competition-card h3{
+    margin:0 0 7px;
+
+    color:#fff;
+
+    font-size:20px;
+
+    font-weight:900;
+}
+
+.gfl-competition-card p{
+    margin:0;
+
+    color:#7f9197;
+
+    font-size:12px;
+
+    line-height:1.55;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.gfl-footer{
+    padding:30px 20px;
+
+    text-align:center;
+
+    color:#5f7076;
+
+    font-size:12px;
+
+    border-top:1px solid rgba(255,255,255,.06);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:750px){
+
+    .gfl-header{
+        height:70px;
+
+        padding:0 17px;
+    }
+
+    .gfl-logo{
+        font-size:23px;
+    }
+
+    .gfl-menu-btn{
+        display:block;
+    }
+
+    .gfl-nav{
+        display:none;
+
+        position:absolute;
+
+        top:70px;
+        left:0;
+        right:0;
+
+        width:100%;
+
+        padding:7px 18px 12px;
+
+        flex-direction:column;
+        align-items:stretch;
+
+        gap:0;
+
+        background:#02090c;
+
+        border-bottom:1px solid rgba(255,255,255,.08);
+    }
+
+    .gfl-nav.open{
+        display:flex;
+    }
+
+    .gfl-nav a{
+        padding:13px 3px;
+
+        border-bottom:1px solid rgba(255,255,255,.06);
+    }
+
+    .gfl-nav a:last-child{
+        border-bottom:0;
+    }
+
+
+    .gfl-hero{
+        min-height:480px;
+
+        padding:45px 18px 35px;
+    }
+
+    .gfl-badge{
+        font-size:14px;
+    }
+
+    .gfl-hero h1{
+        font-size:50px;
+
+        letter-spacing:-1.5px;
+    }
+
+    .gfl-hero h1 span{
+        margin-top:7px;
+
+        font-size:.68em;
+
+        letter-spacing:4px;
+    }
+
+    .gfl-hero-text{
+        margin-top:20px;
+
+        font-size:15px;
+
+        line-height:1.65;
+    }
+
+    .gfl-hero-buttons{
+        margin-top:23px;
+    }
+
+    .gfl-hero-btn{
+        min-width:125px;
+
+        padding:12px 15px;
+    }
+
+
+    .gfl-container{
+        padding:0 17px 55px;
+    }
+
+
+    .gfl-section{
+        margin-top:40px;
+    }
+
+    .gfl-section-head h2{
+        font-size:28px;
+    }
+
+
+    .gfl-quick-grid{
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+
+        gap:10px;
+    }
+
+    .gfl-quick-card{
+        min-height:130px;
+
+        padding:17px;
+
+        border-radius:18px;
+    }
+
+    .gfl-quick-icon{
+        font-size:27px;
+    }
+
+    .gfl-quick-card h3{
+        font-size:15px;
+    }
+
+    .gfl-quick-card p{
+        font-size:10.5px;
+    }
+
+
+    .gfl-content-card{
+        padding:15px;
+
+        border-radius:19px;
+    }
+
+
+    .gfl-competition-grid{
+        grid-template-columns:1fr;
+
+        gap:10px;
+    }
+
+    .gfl-competition-card{
+        min-height:135px;
+
+        padding:19px;
+
+        border-radius:19px;
+    }
+
+    .gfl-competition-icon{
+        font-size:31px;
+
+        margin-bottom:9px;
+    }
+
+    .gfl-competition-card h3{
+        font-size:19px;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+========================================================= */
+
+@media(max-width:380px){
+
+    .gfl-hero{
+        min-height:450px;
+    }
+
+    .gfl-hero h1{
+        font-size:44px;
+    }
+
+    .gfl-hero-text{
+        font-size:14px;
+    }
+
+    .gfl-quick-card{
+        min-height:125px;
+
+        padding:15px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="gfl-header">
+
+    <a
+        href="index.html"
+        class="gfl-logo">
+
+        ⚽
+        <span>GELAN</span>
+        <b>FL</b>
+
+    </a>
+
+
+    <button
+        id="gflMenuButton"
+        class="gfl-menu-btn"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false">
+
+        ☰
+
+    </button>
+
+
+    <nav
+        id="gflNav"
+        class="gfl-nav">
+
+        <a
+            href="index.html"
+            class="active">
+
+            Home
+
+        </a>
+
+        <a href="academy.html">
+            Academy
+        </a>
+
+        <a href="legends.html">
+            Legends
+        </a>
+
+        <a href="team.html">
+            Teams
+        </a>
+
+        <a href="admin.html">
+            Admin
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="gfl-hero">
+
+    <div class="gfl-hero-inner">
+
+        <div class="gfl-badge">
+            ⚽
+            <span>GELAN FOOTBALL LEAGUE</span>
+        </div>
+
+
+        <h1>
+
+            Welcome to
+
+            <span>
+                Gelan FL
+            </span>
+
+        </h1>
+
+
+        <p class="gfl-hero-text">
+
+            Your home for Academy, Legends and
+            Friendly football matches, results,
+            teams and players.
+
+        </p>
+
+
+        <div class="gfl-hero-buttons">
+
+            <a
+                href="#gflLive"
+                class="gfl-hero-btn primary">
+
+                🔴 Live Match
+
+            </a>
+
+
+            <a
+                href="#gflUpcoming"
+                class="gfl-hero-btn secondary">
+
+                📅 Fixtures
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     HOME CONTENT
+===================================================== -->
+
+<main class="gfl-container">
+
+
+<!-- =====================================================
+     QUICK ACCESS
+===================================================== -->
+
+<section class="gfl-section">
+
+    <div class="gfl-section-head">
+
+        <span class="gfl-kicker">
+            QUICK ACCESS
+        </span>
+
+        <h2>
+            Match Center
+        </h2>
+
+        <p>
+            Everything happening in Gelan FL.
+        </p>
+
+    </div>
+
+
+    <div class="gfl-quick-grid">
+
+
+        <a
+            href="#gflLive"
+            class="gfl-quick-card">
+
+            <div class="gfl-quick-icon">
+                🔴
+            </div>
+
+            <h3>
+                Live Match
+            </h3>
+
+            <p>
+                Follow matches happening now.
+            </p>
+
+        </a>
+
+
+        <a
+            href="#gflUpcoming"
+            class="gfl-quick-card">
+
+            <div class="gfl-quick-icon">
+                📅
+            </div>
+
+            <h3>
+                Upcoming
+            </h3>
+
+            <p>
+                See the next fixtures.
+            </p>
+
+        </a>
+
+
+        <a
+            href="#gflFriendly"
+            class="gfl-quick-card">
+
+            <div class="gfl-quick-icon">
+                🤝
+            </div>
+
+            <h3>
+                Friendly
+            </h3>
+
+            <p>
+                Friendly football matches.
+            </p>
+
+        </a>
+
+
+        <a
+            href="#gflResults"
+            class="gfl-quick-card">
+
+            <div class="gfl-quick-icon">
+                🏆
+            </div>
+
+            <h3>
+                Results
+            </h3>
+
+            <p>
+                See completed matches.
+            </p>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     LIVE MATCH
+===================================================== -->
+
+<section
+    class="gfl-section"
+    id="gflLive">
+
+    <div class="gfl-section-head">
+
+        <span class="gfl-kicker">
+            LIVE NOW
+        </span>
+
+        <h2>
+            Live Match
+        </h2>
+
+    </div>
+
+
+    <div class="gfl-content-card gfl-live-card">
+
+        <div class="gfl-live-label">
+
+            <div class="gfl-live-dot"></div>
+
+            LIVE MATCH
+
+        </div>
+
+
+        <div id="liveMatchBox">
+
+            <div class="gfl-empty">
+
+                <div class="gfl-empty-icon">
+                    ⚽
+                </div>
+
+                <h3>
+                    No Live Match
+                </h3>
+
+                <p>
+                    A live match will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     UPCOMING
+===================================================== -->
+
+<section
+    class="gfl-section"
+    id="gflUpcoming">
+
+    <div class="gfl-section-head">
+
+        <span class="gfl-kicker">
+            FIXTURES
+        </span>
+
+        <h2>
+            Upcoming Matches
+        </h2>
+
+    </div>
+
+
+    <div class="gfl-content-card">
+
+        <div id="upcomingMatches">
+
+            <div class="gfl-empty">
+
+                <div class="gfl-empty-icon">
+                    📅
+                </div>
+
+                <h3>
+                    No Upcoming Matches
+                </h3>
+
+                <p>
+                    Upcoming fixtures will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FRIENDLY
+===================================================== -->
+
+<section
+    class="gfl-section"
+    id="gflFriendly">
+
+    <div class="gfl-section-head">
+
+        <span class="gfl-kicker">
+            FRIENDLY
+        </span>
+
+        <h2>
+            Friendly Matches
+        </h2>
+
+    </div>
+
+
+    <div class="gfl-content-card">
+
+        <div id="friendlyMatches">
+
+            <div class="gfl-empty">
+
+                <div class="gfl-empty-icon">
+                    🤝
+                </div>
+
+                <h3>
+                    No Friendly Matches
+                </h3>
+
+                <p>
+                    Friendly fixtures will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FRIENDLY RESULTS
+===================================================== -->
+
+<section class="gfl-section">
+
+    <div class="gfl-section-head">
+
+        <span class="gfl-kicker">
+            FRIENDLY RESULTS
+        </span>
+
+        <h2>
+            Friendly Results
+        </h2>
+
+    </div>
+
+
+    <div class="gfl-content-card">
+
+        <div id="friendlyResults">
+
+            <div class="gfl-empty">
+
+                <div class="gfl-empty-icon">
+                    🤝
+                </div>
+
+                <h3>
+                    No Friendly Results
+                </h3>
+
+                <p>
+                    Completed Friendly matches will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RESULTS
+===================================================== -->
+
+<section
+    class="gfl-section"
+    id="gflResults">
+
+    <div class="gfl-section-head">
+
+        <span class="gfl-kicker">
+            RESULTS
+        </span>
+
+        <h2>
+            Match Results
+        </h2>
+
+    </div>
+
+
+    <div class="gfl-content-card">
+
+        <div id="resultsList">
+
+            <div class="gfl-empty">
+
+                <div class="gfl-empty-icon">
+                    🏆
+                </div>
+
+                <h3>
+                    No Results Yet
+                </h3>
+
+                <p>
+                    Completed matches will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     COMPETITIONS
+===================================================== -->
+
+<section class="gfl-section">
+
+    <div class="gfl-section-head">
+
+        <span class="gfl-kicker">
+            EXPLORE
+        </span>
+
+        <h2>
+            Competitions
+        </h2>
+
+        <p>
+            Choose where you want to go.
+        </p>
+
+    </div>
+
+
+    <div class="gfl-competition-grid">
+
+
+        <a
+            href="academy.html"
+            class="gfl-competition-card">
+
+            <div class="gfl-competition-icon">
+                🎓
+            </div>
+
+            <h3>
+                Academy
+            </h3>
+
+            <p>
+                Academy matches, fixtures and results.
+            </p>
+
+        </a>
+
+
+        <a
+            href="legends.html"
+            class="gfl-competition-card">
+
+            <div class="gfl-competition-icon">
+                👑
+            </div>
+
+            <h3>
+                Legends
+            </h3>
+
+            <p>
+                Explore the Legends competition.
+            </p>
+
+        </a>
+
+
+        <a
+            href="team.html"
+            class="gfl-competition-card">
+
+            <div class="gfl-competition-icon">
+                👥
+            </div>
+
+            <h3>
+                Teams
+            </h3>
+
+            <p>
+                View teams and their players.
+            </p>
+
+        </a>
+
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="gfl-footer">
+
+    © Gelan Football League
+
+</footer>
+
+
+
+<!-- =====================================================
+     MENU
+===================================================== -->
+
+<script>
+
+const gflMenuButton =
+    document.getElementById("gflMenuButton");
+
+const gflNav =
+    document.getElementById("gflNav");
+
+
+if(gflMenuButton && gflNav){
+
+    gflMenuButton.addEventListener(
+        "click",
+        function(){
+
+            const opened =
+                gflNav.classList.toggle("open");
+
+            gflMenuButton.setAttribute(
+                "aria-expanded",
+                opened ? "true" : "false"
+            );
+
+        }
+    );
+
+
+    gflNav
+        .querySelectorAll("a")
+        .forEach(function(link){
+
+            link.addEventListener(
+                "click",
+                function(){
+
+                    gflNav.classList.remove("open");
+
+                    gflMenuButton.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+
+                }
+            );
+
+        });
+
+}
+
+
+/* Smooth scrolling */
+
+document
+    .querySelectorAll('a[href^="#"]')
+    .forEach(function(link){
+
+        link.addEventListener(
+            "click",
+            function(event){
+
+                const id =
+                    link.getAttribute("href");
+
+                const target =
+                    document.querySelector(id);
+
+                if(!target){
+                    return;
+                }
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior:"smooth",
+                    block:"start"
+                });
+
+            }
+        );
+
+    });
+
+</script>
+
+
+<!-- =====================================================
+     FOOTBALL DATA SYSTEM
+===================================================== -->
+
+<script src="script.js"></script>
+
+
+</body>
+</html>

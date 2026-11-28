@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Gelan FL | Teams</title>
+
+<meta name="description"
+content="Gelan Football League teams and players.">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* =========================================================
+   TEAM PAGE
+========================================================= */
+
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0,1fr));
+    gap:18px;
+}
+
+
+/* BIG TEAM BOX */
+
+.team-card{
+    cursor:pointer;
+    text-align:center;
+    padding:25px 15px;
+    border-radius:24px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.018)
+        );
+    border:1px solid rgba(255,255,255,.09);
+    transition:.25s ease;
+    min-height:190px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.team-card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(0,255,157,.5);
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.25),
+        0 0 25px rgba(0,255,157,.08);
+}
+
+.team-card.selected{
+    border-color:#00ff9d;
+    box-shadow:
+        0 0 30px rgba(0,255,157,.15);
+}
+
+
+.team-logo{
+    width:76px;
+    height:76px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:42px;
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,255,157,.15),
+            rgba(0,150,255,.08)
+        );
+    border:1px solid rgba(0,255,157,.2);
+    margin-bottom:15px;
+}
+
+
+.team-card h3{
+    margin:0;
+    font-size:20px;
+}
+
+
+.team-card p{
+    margin:8px 0 0;
+    color:#89969c;
+    font-size:12px;
+    font-weight:700;
+}
+
+
+/* =========================================================
+   PLAYERS BOX
+========================================================= */
+
+#playersBox{
+    display:none;
+    margin-top:30px;
+    animation:playersAppear .3s ease;
+}
+
+
+#playersBox.show{
+    display:block;
+}
+
+
+@keyframes playersAppear{
+
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+.players-panel{
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.018)
+        );
+    border:1px solid rgba(0,255,157,.18);
+    border-radius:25px;
+    padding:22px;
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.25);
+}
+
+
+.players-header{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:22px;
+}
+
+
+.players-team-icon{
+    width:60px;
+    height:60px;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    background:rgba(0,255,157,.1);
+    border:1px solid rgba(0,255,157,.2);
+}
+
+
+.players-header h2{
+    margin:0;
+}
+
+
+.players-header p{
+    margin:5px 0 0;
+    color:#89969c;
+    font-size:12px;
+    font-weight:700;
+}
+
+
+/* PLAYER CARDS */
+
+.players-list{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+}
+
+
+.player-card{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px;
+    border-radius:16px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.07);
+}
+
+
+.player-number{
+    width:34px;
+    height:34px;
+    min-width:34px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,255,157,.1);
+    color:#00ff9d;
+    font-size:12px;
+    font-weight:900;
+}
+
+
+.player-info{
+    min-width:0;
+}
+
+
+.player-name{
+    font-weight:800;
+    font-size:14px;
+    word-break:break-word;
+}
+
+
+.player-details{
+    margin-top:5px;
+    color:#89969c;
+    font-size:11px;
+    font-weight:700;
+}
+
+
+.close-players{
+    width:100%;
+    margin-top:18px;
+    padding:12px;
+    border:0;
+    border-radius:13px;
+    background:rgba(255,255,255,.06);
+    color:#fff;
+    font-weight:800;
+    cursor:pointer;
+}
+
+
+.close-players:hover{
+    background:rgba(255,255,255,.1);
+}
+
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .team-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;
+    }
+
+
+    .team-card{
+        min-height:155px;
+        padding:18px 8px;
+    }
+
+
+    .team-logo{
+        width:62px;
+        height:62px;
+        font-size:32px;
+    }
+
+
+    .team-card h3{
+        font-size:16px;
+    }
+
+
+    .players-panel{
+        padding:16px;
+    }
+
+
+    .players-list{
+        grid-template-columns:1fr;
+    }
+
+
+    .player-card{
+        padding:13px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="topbar">
+
+    <div class="logo">
+
+        <span class="logo-ball">⚽</span>
+
+        <span>
+            GELAN <b>FL</b>
+        </span>
+
+    </div>
+
+
+    <button
+        class="menu-btn"
+        id="menuBtn">
+
+        ☰
+
+    </button>
+
+
+    <nav
+        class="nav"
+        id="mainNav">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="academy.html">
+            Academy
+        </a>
+
+        <a href="legends.html">
+            Legends
+        </a>
+
+        <a href="team.html"
+           class="active">
+
+            Teams
+
+        </a>
+
+        <a href="admin.html">
+            Admin
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<main class="page-container">
+
+
+<section
+    class="hero"
+    style="
+    min-height:400px;
+    margin-left:-5%;
+    margin-right:-5%;
+    ">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            ⚽ GELAN FOOTBALL LEAGUE
+        </div>
+
+        <h1>
+
+            OUR TEAMS
+
+            <span>
+                8 TEAMS • ONE LEAGUE
+            </span>
+
+        </h1>
+
+        <p>
+            Tap a team to see its players.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<section class="section">
+
+    <div class="section-title">
+
+        <span>
+            GELAN FL
+        </span>
+
+        <h2>
+            Select A Team
+        </h2>
+
+    </div>
+
+
+    <!-- =================================================
+         8 TEAM BOXES
+    ================================================== -->
+
+    <div
+        id="teamGrid"
+        class="team-grid">
+
+    </div>
+
+
+    <!-- =================================================
+         PLAYERS APPEAR HERE AFTER TEAM IS TOUCHED
+    ================================================== -->
+
+    <div
+        id="playersBox">
+
+    </div>
+
+
+</section>
+
+
+</main>
+
+
+
+<footer>
+
+    <div class="footer-logo">
+        ⚽ GELAN FL
+    </div>
+
+    <p>
+        Gelan Football League
+    </p>
+
+    <p class="copyright">
+        © 2026 Gelan FL
+    </p>
+
+</footer>
+
+
+
+<script src="script.js"></script>
+
+
+<script>
+
+/* =========================================================
+   GELAN FL TEAMS + ACADEMY PLAYERS
+========================================================= */
+
+
+const teams = {
+
+    Royal: {
+
+        icon:"👑",
+
+        players:[
+
+            ["Bilisuma Solomon","9","RW"],
+            ["Andergie H/Giorgis","9",""],
+            ["Biniam Yohannis","8",""],
+            ["Abreham Atkilt","",""],
+            ["Bilisuma Indelu","7","CM"],
+            ["Hundaol Abdisa","7","RW"],
+            ["Zakir Dita","7","CM"],
+            ["Shiria Daniel","8","CB"],
+            ["Arersa Jawer","8","CB"],
+            ["Lemi Dechessa","7","CDM"],
+            ["Hikam Derehe","9","CB"],
+            ["Samson Fikadu","9","DM"],
+            ["Mamo? Alt...","9",""]
+
+        ]
+
+    },
+
+
+    Eagle: {
+
+        icon:"🦅",
+
+        players:[
+
+            ["A/hakim Abubeker","9","RW"],
+            ["Bira Ijera","8","CB"],
+            ["Pifamon","8","CB"],
+            ["Nebil Jemal","9","LW"],
+            ["Eyesu Seta","9","RB"],
+            ["Martisif Mohammed","7","RW"],
+            ["Boju Bulti","7","LW"],
+            ["Ferid Tofik","8","ST"],
+            ["Sifen Daslegn","9","LB"],
+            ["Abenezer Seifu","8","LB"],
+            ["Surafel Kefyalew","8","CAM"],
+            ["Ephrem Tesfaye","8","CAM"]
+
+        ]
+
+    },
+
+
+    Dream: {
+
+        icon:"⭐",
+
+        players:[
+
+            ["Garuma Leta","9","ST"],
+            ["Nahom Daniel","9","CAM"],
+            ["Beka Miresa","9","RW"],
+            ["Befikir","",""],
+            ["Lati Degu","7","ST"],
+            ["Bekimoy Fikedu","7","DM"],
+            ["Dagim Tesfegn...","8","CB"],
+            ["Nasifia Mulugeta","7","CB"],
+            ["A/Razek Kedir","7","CM"],
+            ["Libcen Husein","8","CF"],
+            ["Robera Teferi","8","CB"],
+            ["Henok A/Rehman","9","RB"]
+
+        ]
+
+    },
+
+
+    OSELLEOS: {
+
+        icon:"🔥",
+
+        players:[
+
+            ["Segni Negro","8","FB"],
+            ["Bekam Aber","8","RW"],
+            ["Robera Birhanu","8","CB"],
+            ["Fiaol Teshome","7","LW"],
+            ["Huzeyfa Kemil","8","LW"],
+            ["Robel Kasa","7","LW"],
+            ["Yohannis Fischa","7","ST"],
+            ["Tsinat Mulugeta","8","ST"],
+            ["Milki Dechessa","8","CAM"],
+            ["Terkani Diriba","7","GK"],
+            ["Elias Fufa","9","RW"],
+            ["Dagnachew Kebedu","9","CAM"]
+
+        ]
+
+    },
+
+
+    Horizon: {
+
+        icon:"🌅",
+
+        players:[
+
+            ["Kefyalew Amare","8","ST"],
+            ["Rebira Gadisa","8",""],
+            ["Eyuel Mengistu","8",""],
+            ["Naol Getachew","8","LW"],
+            ["Naten Gizaw","9","LB"],
+            ["Abdi Girma","7","RW"],
+            ["Natan Tadesse","7","GK"],
+            ["Temiret Yazachew","9","CAM"],
+            ["Yanet Diribsa","9","CAM"],
+            ["Phexros Deksisa","9","CAM"],
+            ["Robel H/Micheal","7","CAM"],
+            ["Dawit Getu","9","RB"]
+
+        ]
+
+    },
+
+
+    Alpha: {
+
+        icon:"⚡",
+
+        players:[
+
+            ["Dinaol Tariku","8","CF"],
+            ["Benat Anchalu","8","CB"],
+            ["Felmata Chala","8","LB"],
+            ["Lemi Teka","8","ST"],
+            ["Amanuel Birhanu","8","ST"],
+            ["Bereket Abraham","7","CB"],
+            ["Abdela Heyru","7","ST"],
+            ["Kena Hailu","9","LB"],
+            ["Firaol Abreham","9","CF"],
+            ["Dinkisa Legesa","9","LW"]
+
+        ]
+
+    },
+
+
+    Winger: {
+
+        icon:"⚽",
+
+        players:[
+
+            ["Yomiyu Tamesgen","8","CF"],
+            ["Imran Abdi","9","LW"],
+            ["Hiyeb Tekesta","8","CB"],
+            ["Dagim Mulualem","8","CB"],
+            ["Gashew Walelign","9","CAM"],
+            ["Esamel Musin","7","LW"],
+            ["Ezael Getachew","8","LW"],
+            ["A/Hamid Kalid","7","CAM"],
+            ["Yonaten Tsegaye","7","ST"],
+            ["Daniel Bokona","7","LB"],
+            ["Beka Hailu","8","CB"],
+            ["Moa Argate","9","RB"],
+            ["Abel ...","7","RB"]
+
+        ]
+
+    },
+
+
+    Redfox: {
+
+        icon:"🦊",
+
+        players:[
+
+            ["Anania Tibebu","8",""],
+            ["Oliyad Tiruna","7","CAM"],
+            ["Medad Alemu","8","RB"],
+            ["Markon Adugna","8","GK"],
+            ["Amir Kasim","7","ST"],
+            ["Sadq Mohammed","7","CAM"],
+            ["Yeabsira Endale","9","LB"],
+            ["Bekam Dereje","9","CM"],
+            ["Mekbel Shimelis","9","LW"],
+            ["Natnael Muluken","9","CAM"],
+            ["A/Razek Beriso","7","LW"],
+            ["Yosef Usman","8","ST"],
+            ["Dofte","8",""],
+            ["Samuel ...","9","LW"]
+
+        ]
+
+    }
+
+};
+
+
+
+/* =========================================================
+   SAFETY
+========================================================= */
+
+function safe(value){
+
+    return String(value ?? "")
+
+        .replace(/&/g,"&amp;")
+
+        .replace(/</g,"&lt;")
+
+        .replace(/>/g,"&gt;")
+
+        .replace(/"/g,"&quot;")
+
+        .replace(/'/g,"&#039;");
+
+}
+
+
+
+/* =========================================================
+   CREATE THE 8 BIG TEAM BOXES
+========================================================= */
+
+function renderTeams(){
+
+    const grid =
+        document.getElementById(
+            "teamGrid"
+        );
+
+
+    grid.innerHTML =
+
+        Object.keys(teams)
+
+        .map(function(name){
+
+            const team =
+                teams[name];
+
+
+            return `
+
+                <div
+                    class="team-card"
+                    data-team="${safe(name)}"
+                    onclick="
+                        showPlayers('${name}')
+                    "
+                >
+
+                    <div class="team-logo">
+
+                        ${team.icon}
+
+                    </div>
+
+
+                    <h3>
+
+                        ${safe(name)}
+
+                    </h3>
+
+
+                    <p>
+
+                        Tap to view players
+
+                    </p>
+
+                </div>
+
+            `;
+
+        })
+
+        .join("");
+
+}
+
+
+
+/* =========================================================
+   SHOW PLAYERS ONLY AFTER TEAM IS TOUCHED
+========================================================= */
+
+function showPlayers(name){
+
+    const team =
+        teams[name];
+
+
+    const box =
+        document.getElementById(
+            "playersBox"
+        );
+
+
+    if(!team) return;
+
+
+    box.innerHTML = `
+
+        <div class="players-panel">
+
+            <div class="players-header">
+
+                <div class="players-team-icon">
+
+                    ${team.icon}
+
+                </div>
+
+
+                <div>
+
+                    <h2>
+                        ${safe(name)}
+                    </h2>
+
+                    <p>
+                        GELAN FL • ACADEMY •
+                        ${team.players.length}
+                        PLAYERS
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="players-list">
+
+                ${
+
+                    team.players.map(
+
+                        function(player,index){
+
+                            return `
+
+                                <div
+                                    class="player-card"
+                                >
+
+                                    <div
+                                        class="player-number"
+                                    >
+
+                                        ${index + 1}
+
+                                    </div>
+
+
+                                    <div
+                                        class="player-info"
+                                    >
+
+                                        <div
+                                            class="player-name"
+                                        >
+
+                                            ${safe(
+                                                player[0]
+                                            )}
+
+                                        </div>
+
+
+                                        <div
+                                            class="player-details"
+                                        >
+
+                                            ${
+                                                player[1]
+                                                ?
+                                                "Grade " +
+                                                safe(player[1])
+                                                :
+                                                "Grade —"
+                                            }
+
+                                            &nbsp; • &nbsp;
+
+                                            ${
+                                                player[2]
+                                                ?
+                                                safe(player[2])
+                                                :
+                                                "Position —"
+                                            }
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            `;
+
+                        }
+
+                    ).join("")
+
+                }
+
+            </div>
+
+
+            <button
+                class="close-players"
+                onclick="closePlayers()"
+            >
+
+                ✕ CLOSE PLAYERS
+
+            </button>
+
+        </div>
+
+    `;
+
+
+    box.classList.add("show");
+
+
+    document
+        .querySelectorAll(".team-card")
+        .forEach(function(card){
+
+            card.classList.toggle(
+
+                "selected",
+
+                card.dataset.team === name
+
+            );
+
+        });
+
+
+    box.scrollIntoView({
+
+        behavior:"smooth",
+
+        block:"start"
+
+    });
+
+}
+
+
+
+/* =========================================================
+   CLOSE PLAYERS
+========================================================= */
+
+function closePlayers(){
+
+    const box =
+        document.getElementById(
+            "playersBox"
+        );
+
+
+    box.classList.remove("show");
+
+
+    document
+        .querySelectorAll(".team-card")
+        .forEach(function(card){
+
+            card.classList.remove(
+                "selected"
+            );
+
+        });
+
+}
+
+
+
+/* =========================================================
+   START
+========================================================= */
+
+document.addEventListener(
+
+    "DOMContentLoaded",
+
+    function(){
+
+        renderTeams();
+
+    }
+
+);
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gelan FL | Academy</title>
+
+<meta
+name="description"
+content="Gelan Football League Academy matches, teams and results."
+>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* =========================================
+   ACADEMY PAGE
+========================================= */
+
+.academy-page{
+    width:100%;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.site-header{
+    width:100%;
+    min-height:74px;
+    padding:0 30px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    background:#02090c;
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+    position:relative;
+    z-index:1000;
+}
+
+.site-header .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    color:#fff !important;
+    text-decoration:none !important;
+
+    font-size:26px;
+    font-weight:900;
+}
+
+.site-header .logo span{
+    color:#fff !important;
+}
+
+.site-header .logo b{
+    color:#00ff9d !important;
+}
+
+.main-nav{
+    display:flex;
+    align-items:center;
+    gap:24px;
+}
+
+.main-nav a{
+    display:block;
+
+    color:#b8c3c7 !important;
+    text-decoration:none !important;
+
+    font-size:14px;
+    font-weight:800;
+
+    transition:
+        color .2s ease,
+        transform .2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active{
+    color:#00ff9d !important;
+}
+
+.menu-btn{
+    display:none;
+
+    width:48px;
+    height:48px;
+
+    padding:0;
+
+    border:0;
+    background:transparent;
+
+    color:#fff;
+
+    font-size:34px;
+    line-height:48px;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    -webkit-tap-highlight-color:transparent;
+}
+
+
+/* =========================================
+   MOBILE HEADER
+========================================= */
+
+@media(max-width:650px){
+
+    .site-header{
+        min-height:74px;
+        padding:0 18px;
+    }
+
+    .site-header .logo{
+        font-size:25px;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .main-nav{
+        display:none;
+
+        position:absolute;
+
+        top:74px;
+        left:0;
+        right:0;
+
+        width:100%;
+
+        padding:8px 18px 14px;
+
+        background:#02090c;
+
+        border-bottom:1px solid rgba(255,255,255,.08);
+
+        flex-direction:column;
+        align-items:stretch;
+
+        gap:0;
+    }
+
+    .main-nav.open{
+        display:flex;
+    }
+
+    .main-nav a{
+        width:100%;
+
+        padding:13px 4px;
+
+        color:#d7e0e3 !important;
+
+        border-bottom:1px solid rgba(255,255,255,.06);
+    }
+
+    .main-nav a:last-child{
+        border-bottom:0;
+    }
+}
+
+
+/* =========================================
+   PAGE TITLE
+========================================= */
+
+.academy-title{
+    padding:30px 20px 10px;
+    text-align:center;
+}
+
+.academy-title h1{
+    margin:0;
+
+    color:#fff;
+
+    font-size:clamp(34px,8vw,54px);
+    font-weight:900;
+}
+
+
+/* =========================================
+   CLICKABLE ACADEMY BOXES
+========================================= */
+
+.academy-links{
+    width:100%;
+    max-width:900px;
+
+    margin:20px auto 0;
+
+    padding:0 20px;
+
+    display:grid;
+    grid-template-columns:1fr;
+
+    gap:18px;
+}
+
+.academy-link{
+    display:block;
+
+    min-height:210px;
+
+    padding:34px 28px;
+
+    color:inherit;
+    text-decoration:none !important;
+
+    background:rgba(9,25,32,.78);
+
+    border:1px solid rgba(255,255,255,.10);
+
+    border-radius:28px;
+
+    cursor:pointer;
+
+    -webkit-tap-highlight-color:transparent;
+
+    transition:
+        transform .16s ease,
+        border-color .16s ease,
+        box-shadow .16s ease,
+        background .16s ease;
+}
+
+.academy-link:hover{
+    transform:translateY(-3px);
+
+    border-color:rgba(0,255,157,.40);
+
+    box-shadow:
+        0 12px 30px rgba(0,255,157,.08);
+}
+
+.academy-link:active{
+    transform:scale(.975);
+
+    border-color:#00ff9d;
+}
+
+.academy-link:focus-visible{
+    outline:2px solid #00ff9d;
+    outline-offset:4px;
+}
+
+.card-icon{
+    font-size:48px;
+    margin-bottom:18px;
+}
+
+.academy-link h2{
+    margin:0 0 12px;
+
+    color:#fff;
+
+    font-size:32px;
+    font-weight:900;
+}
+
+.academy-link p{
+    margin:0;
+
+    color:#aebbc0;
+
+    font-size:17px;
+    line-height:1.7;
+}
+
+
+/* =========================================
+   ACADEMY SECTIONS
+========================================= */
+
+.academy-section{
+    width:100%;
+    max-width:900px;
+
+    margin:65px auto 0;
+
+    padding:0 20px;
+}
+
+.academy-heading{
+    margin-bottom:20px;
+}
+
+.academy-heading span{
+    display:block;
+
+    margin-bottom:7px;
+
+    color:#00ff9d;
+
+    font-size:12px;
+    font-weight:900;
+
+    letter-spacing:4px;
+}
+
+.academy-heading h2{
+    margin:0;
+
+    color:#fff;
+
+    font-size:38px;
+    font-weight:900;
+}
+
+
+/* =========================================
+   EMPTY BOX
+========================================= */
+
+.empty-state{
+    width:100%;
+
+    padding:55px 25px;
+
+    text-align:center;
+
+    background:rgba(9,25,32,.72);
+
+    border:1px solid rgba(255,255,255,.10);
+
+    border-radius:26px;
+}
+
+.empty-icon{
+    font-size:60px;
+
+    margin-bottom:18px;
+}
+
+.empty-state h3{
+    margin:0 0 10px;
+
+    color:#fff;
+
+    font-size:26px;
+}
+
+.empty-state p{
+    margin:0;
+
+    color:#89969c;
+
+    font-size:16px;
+    line-height:1.6;
+}
+
+
+/* =========================================
+   MATCH CARDS
+========================================= */
+
+.academy-match-list{
+    display:grid;
+    gap:15px;
+}
+
+.match-card{
+    padding:22px;
+
+    background:rgba(9,25,32,.78);
+
+    border:1px solid rgba(255,255,255,.09);
+
+    border-radius:20px;
+
+    transition:
+        transform .16s ease,
+        border-color .16s ease;
+}
+
+.match-card:active{
+    transform:scale(.98);
+}
+
+.match-type{
+    color:#00ff9d;
+
+    font-size:11px;
+    font-weight:900;
+
+    letter-spacing:2px;
+
+    margin-bottom:15px;
+}
+
+.match-teams{
+    display:grid;
+
+    grid-template-columns:1fr auto 1fr;
+
+    align-items:center;
+
+    gap:12px;
+
+    text-align:center;
+}
+
+.match-team{
+    color:#fff;
+
+    font-size:17px;
+    font-weight:900;
+}
+
+.match-vs{
+    color:#77858a;
+
+    font-size:12px;
+    font-weight:900;
+}
+
+.match-date{
+    margin-top:14px;
+
+    color:#89969c;
+
+    font-size:12px;
+
+    text-align:center;
+}
+
+
+/* =========================================
+   RESULT CARDS
+========================================= */
+
+.academy-result-list{
+    display:grid;
+    gap:15px;
+}
+
+.result-card{
+    padding:22px;
+
+    background:rgba(9,25,32,.78);
+
+    border:1px solid rgba(255,255,255,.09);
+
+    border-radius:20px;
+
+    transition:
+        transform .16s ease,
+        border-color .16s ease;
+}
+
+.result-card:active{
+    transform:scale(.98);
+}
+
+.result-top{
+    display:flex;
+
+    justify-content:space-between;
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:18px;
+}
+
+.result-type{
+    color:#00ff9d;
+
+    font-size:11px;
+    font-weight:900;
+
+    letter-spacing:2px;
+}
+
+.result-date{
+    color:#89969c;
+
+    font-size:11px;
+}
+
+.result-teams{
+    display:grid;
+
+    grid-template-columns:1fr auto 1fr;
+
+    align-items:center;
+
+    gap:12px;
+
+    text-align:center;
+}
+
+.result-team{
+    color:#fff;
+
+    font-size:16px;
+    font-weight:900;
+}
+
+.result-score{
+    color:#fff;
+
+    font-size:27px;
+    font-weight:900;
+}
+
+.result-info{
+    margin-top:15px;
+
+    padding-top:12px;
+
+    border-top:1px solid rgba(255,255,255,.07);
+
+    color:#aebbc0;
+
+    font-size:12px;
+
+    line-height:1.7;
+
+    text-align:center;
+}
+
+
+/* =========================================
+   PHONE
+========================================= */
+
+@media(max-width:650px){
+
+    .academy-title{
+        padding:28px 18px 8px;
+    }
+
+    .academy-title h1{
+        font-size:38px;
+    }
+
+    .academy-links{
+        padding:0 18px;
+        gap:16px;
+    }
+
+    .academy-link{
+        min-height:190px;
+
+        padding:28px 24px;
+
+        border-radius:24px;
+    }
+
+    .card-icon{
+        font-size:40px;
+        margin-bottom:14px;
+    }
+
+    .academy-link h2{
+        font-size:29px;
+    }
+
+    .academy-link p{
+        font-size:15px;
+        line-height:1.6;
+    }
+
+    .academy-section{
+        margin-top:55px;
+        padding:0 18px;
+    }
+
+    .academy-heading h2{
+        font-size:32px;
+    }
+
+    .empty-state{
+        padding:45px 20px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCE MOTION IF PHONE REQUESTS IT
+========================================= */
+
+@media(prefers-reduced-motion:reduce){
+
+    .academy-link,
+    .match-card,
+    .result-card{
+        transition:none;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header class="site-header">
+
+    <a href="index.html" class="logo">
+        ⚽
+        <span>GELAN</span>
+        <b>FL</b>
+    </a>
+
+
+    <button
+        class="menu-btn"
+        id="menuBtn"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false">
+
+        ☰
+
+    </button>
+
+
+    <nav
+        class="main-nav"
+        id="menu"
+        aria-label="Main navigation">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a
+            href="academy.html"
+            class="active">
+
+            Academy
+
+        </a>
+
+        <a href="legends.html">
+            Legends
+        </a>
+
+        <a href="team.html">
+            Teams
+        </a>
+
+        <a href="admin.html">
+            Admin
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =========================================
+     MAIN
+========================================= -->
+
+<main class="academy-page">
+
+
+    <!-- TITLE -->
+
+    <section class="academy-title">
+
+        <h1>
+            Academy Matches
+        </h1>
+
+    </section>
+
+
+
+    <!-- =====================================
+         CLICKABLE BOXES
+    ====================================== -->
+
+    <section class="academy-links">
+
+
+        <!-- FOOTBALL -->
+
+        <a
+            href="#academyMatches"
+            class="academy-link">
+
+            <div class="card-icon">
+                ⚽
+            </div>
+
+            <h2>
+                Football
+            </h2>
+
+            <p>
+                Competitive school football for
+                developing young players.
+            </p>
+
+        </a>
+
+
+
+        <!-- TALENT -->
+
+        <a
+            href="team.html"
+            class="academy-link">
+
+            <div class="card-icon">
+                ⭐
+            </div>
+
+            <h2>
+                Talent
+            </h2>
+
+            <p>
+                Players get an opportunity to show
+                their football skills.
+            </p>
+
+        </a>
+
+
+
+        <!-- COMPETITION -->
+
+        <a
+            href="#academyResults"
+            class="academy-link">
+
+            <div class="card-icon">
+                🏆
+            </div>
+
+            <h2>
+                Competition
+            </h2>
+
+            <p>
+                Matches create exciting competition
+                between teams.
+            </p>
+
+        </a>
+
+
+    </section>
+
+
+
+    <!-- =====================================
+         ACADEMY FIXTURES
+    ====================================== -->
+
+    <section
+        class="academy-section"
+        id="academyMatches">
+
+        <div class="academy-heading">
+
+            <span>
+                FIXTURES
+            </span>
+
+            <h2>
+                Academy Matches
+            </h2>
+
+        </div>
+
+
+        <div
+            id="academyUpcoming"
+            class="academy-match-list">
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         ACADEMY RESULTS
+    ====================================== -->
+
+    <section
+        class="academy-section"
+        id="academyResults">
+
+        <div class="academy-heading">
+
+            <span>
+                RESULTS
+            </span>
+
+            <h2>
+                Academy Results
+            </h2>
+
+        </div>
+
+
+        <div
+            id="academyResultsList"
+            class="academy-result-list">
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer class="site-footer">
+
+    <p>
+        © Gelan Football League
+    </p>
+
+</footer>
+
+
+
+<script>
+
+/* =========================================
+   MOBILE MENU
+========================================= */
+
+const menuBtn =
+    document.getElementById("menuBtn");
+
+const menu =
+    document.getElementById("menu");
+
+
+if(menuBtn && menu){
+
+    menuBtn.addEventListener(
+        "click",
+        function(){
+
+            const isOpen =
+                menu.classList.toggle("open");
+
+            menuBtn.setAttribute(
+                "aria-expanded",
+                isOpen ? "true" : "false"
+            );
+
+        }
+    );
+
+
+    /* Close menu after choosing a page */
+
+    menu.querySelectorAll("a").forEach(
+        function(link){
+
+            link.addEventListener(
+                "click",
+                function(){
+
+                    menu.classList.remove("open");
+
+                    menuBtn.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+
+                }
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   DATA
+========================================= */
+
+const STORAGE_KEY =
+    "gelanFLData";
+
+
+function getAcademyData(){
+
+    try{
+
+        const saved =
+            localStorage.getItem(STORAGE_KEY);
+
+        if(!saved){
+
+            return {
+                upcoming:[],
+                results:[],
+                live:null
+            };
+
+        }
+
+        const data =
+            JSON.parse(saved);
+
+        return {
+
+            upcoming:
+                Array.isArray(data.upcoming)
+                ? data.upcoming
+                : [],
+
+            results:
+                Array.isArray(data.results)
+                ? data.results
+                : [],
+
+            live:
+                data.live || null
+
+        };
+
+    }catch(error){
+
+        return {
+            upcoming:[],
+            results:[],
+            live:null
+        };
+
+    }
+
+}
+
+
+/* =========================================
+   SECURITY
+========================================= */
+
+function escapeAcademy(value){
+
+    return String(value ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+/* =========================================
+   ACADEMY TYPE
+========================================= */
+
+function isAcademy(type){
+
+    return String(type || "")
+        .trim()
+        .toUpperCase() === "ACADEMY";
+
+}
+
+
+/* =========================================
+   UPCOMING MATCHES
+========================================= */
+
+function renderAcademyUpcoming(){
+
+    const box =
+        document.getElementById(
+            "academyUpcoming"
+        );
+
+    if(!box){
+        return;
+    }
+
+
+    const data =
+        getAcademyData();
+
+
+    const matches =
+        data.upcoming.filter(
+            match =>
+                isAcademy(match.type)
+        );
+
+
+    if(matches.length === 0){
+
+        box.innerHTML = `
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    🎓
+                </div>
+
+                <h3>
+                    No Academy Fixtures
+                </h3>
+
+                <p>
+                    Academy fixtures will appear here.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    box.innerHTML =
+        matches.map(
+            function(match){
+
+                return `
+
+                    <div
+                        class="match-card"
+                        tabindex="0"
+                        role="button">
+
+                        <div class="match-type">
+                            ACADEMY
+                        </div>
+
+                        <div class="match-teams">
+
+                            <div class="match-team">
+                                ${escapeAcademy(
+                                    match.home
+                                )}
+                            </div>
+
+                            <div class="match-vs">
+                                VS
+                            </div>
+
+                            <div class="match-team">
+                                ${escapeAcademy(
+                                    match.away
+                                )}
+                            </div>
+
+                        </div>
+
+                        <div class="match-date">
+
+                            📅
+                            ${escapeAcademy(
+                                match.date || ""
+                            )}
+
+                            ${
+                                match.time
+                                ? " • " +
+                                  escapeAcademy(
+                                      match.time
+                                  )
+                                : ""
+                            }
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }
+        ).join("");
+
+}
+
+
+/* =========================================
+   ACADEMY RESULTS
+========================================= */
+
+function renderAcademyResults(){
+
+    const box =
+        document.getElementById(
+            "academyResultsList"
+        );
+
+    if(!box){
+        return;
+    }
+
+
+    const data =
+        getAcademyData();
+
+
+    const results =
+        data.results.filter(
+            result =>
+                isAcademy(result.type)
+        );
+
+
+    if(results.length === 0){
+
+        box.innerHTML = `
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    🏆
+                </div>
+
+                <h3>
+                    No Academy Results
+                </h3>
+
+                <p>
+                    Completed Academy matches
+                    will appear here.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    box.innerHTML =
+        results.map(
+            function(result){
+
+                return `
+
+                    <div
+                        class="result-card"
+                        tabindex="0"
+                        role="button">
+
+                        <div class="result-top">
+
+                            <span class="result-type">
+                                ACADEMY
+                            </span>
+
+                            <span class="result-date">
+                                ${escapeAcademy(
+                                    result.date || ""
+                                )}
+                            </span>
+
+                        </div>
+
+
+                        <div class="result-teams">
+
+                            <div class="result-team">
+                                ${escapeAcademy(
+                                    result.home
+                                )}
+                            </div>
+
+                            <div class="result-score">
+
+                                ${Number(
+                                    result.homeScore || 0
+                                )}
+
+                                -
+
+                                ${Number(
+                                    result.awayScore || 0
+                                )}
+
+                            </div>
+
+                            <div class="result-team">
+                                ${escapeAcademy(
+                                    result.away
+                                )}
+                            </div>
+
+                        </div>
+
+
+                        ${
+                            result.scorer ||
+                            result.manOfMatch
+
+                            ? `
+
+                                <div class="result-info">
+
+                                    ${
+                                        result.scorer
+                                        ? "⚽ " +
+                                          escapeAcademy(
+                                              result.scorer
+                                          )
+                                        : ""
+                                    }
+
+                                    ${
+                                        result.manOfMatch
+                                        ? "<br>⭐ " +
+                                          escapeAcademy(
+                                              result.manOfMatch
+                                          )
+                                        : ""
+                                    }
+
+                                </div>
+
+                            `
+
+                            : ""
+                        }
+
+                    </div>
+
+                `;
+
+            }
+        ).join("");
+
+}
+
+
+/* =========================================
+   FIRST LOAD
+========================================= */
+
+renderAcademyUpcoming();
+renderAcademyResults();
+
+
+/* =========================================
+   UPDATE ONLY WHEN PAGE BECOMES VISIBLE
+========================================= */
+
+document.addEventListener(
+    "visibilitychange",
+    function(){
+
+        if(!document.hidden){
+
+            renderAcademyUpcoming();
+            renderAcademyResults();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
