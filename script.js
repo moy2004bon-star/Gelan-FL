@@ -1,11 +1,12 @@
 /* =========================================================
-   GELAN FOOTBALL LEAGUE
-   MAIN SCRIPT
+   GELAN FL — FOOTBALL DATA SYSTEM
 ========================================================= */
 
 const DATA_KEY = "gelanFLData";
 
-let data = JSON.parse(localStorage.getItem(DATA_KEY)) || {
+let data = JSON.parse(
+    localStorage.getItem(DATA_KEY)
+) || {
     upcoming: [],
     results: [],
     live: null
@@ -16,229 +17,196 @@ let data = JSON.parse(localStorage.getItem(DATA_KEY)) || {
    SAVE DATA
 ========================================================= */
 
-function saveData() {
-    localStorage.setItem(DATA_KEY, JSON.stringify(data));
+function saveData(){
+
+    localStorage.setItem(
+        DATA_KEY,
+        JSON.stringify(data)
+    );
+
 }
 
 
 /* =========================================================
-   HELPERS
+   TYPE HELPERS
 ========================================================= */
 
-function cleanType(type) {
+function cleanType(type){
 
-    if (!type) return "league";
-
-    return String(type)
-        .toLowerCase()
+    return String(type || "")
         .trim()
-        .replace(/\s+/g, "-");
+        .toLowerCase();
+
 }
 
 
-function typeLabel(type) {
+function typeLabel(type){
 
     const t = cleanType(type);
 
-    if (t === "friendly") return "FRIENDLY";
-    if (t === "academy") return "ACADEMY";
-    if (t === "legends") return "LEGENDS";
-
-    return "MATCH";
-}
-
-
-function getTeamName(name) {
-
-    if (!name) return "Unknown";
-
-    if (
-        name.endsWith(" AC") ||
-        name.endsWith(" FC")
-    ) {
-        return name;
+    if(t === "friendly"){
+        return "Friendly";
     }
 
-    return name + " AC";
-}
-
-
-function formatDate(date) {
-
-    if (!date) return "Date not available";
-
-    const d = new Date(date);
-
-    if (isNaN(d.getTime())) {
-        return date;
+    if(t === "academy"){
+        return "Academy";
     }
 
-    return d.toLocaleDateString("en-US", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-    });
-}
-
-
-function formatShortDate(date) {
-
-    if (!date) return "";
-
-    const d = new Date(date);
-
-    if (isNaN(d.getTime())) {
-        return date;
+    if(t === "legends"){
+        return "Legends";
     }
 
-    return d.toLocaleDateString("en-US", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric"
-    });
-}
+    return "Match";
 
-
-function escapeHTML(value) {
-
-    if (
-        value === undefined ||
-        value === null
-    ) {
-        return "";
-    }
-
-    return String(value)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
 }
 
 
 /* =========================================================
-   SCORERS
+   DATE
 ========================================================= */
 
-function getScorers(result) {
+function formatShortDate(date){
 
-    /* New multiple-scorer format */
-
-    if (
-        Array.isArray(result.scorers) &&
-        result.scorers.length > 0
-    ) {
-        return result.scorers;
+    if(!date){
+        return "";
     }
 
+    const d = new Date(date);
 
-    /* Old scorer format */
-
-    if (result.scorer) {
-
-        const text =
-            String(result.scorer).trim();
-
-        if (!text) return [];
-
-        return text
-            .split(",")
-            .map(item => item.trim())
-            .filter(Boolean)
-            .map(item => ({
-                player: item,
-                team: "",
-                minute: ""
-            }));
+    if(isNaN(d.getTime())){
+        return date;
     }
 
+    return d.toLocaleDateString(
+        undefined,
+        {
+            year:"numeric",
+            month:"short",
+            day:"numeric"
+        }
+    );
 
-    /* Older format */
-
-    if (result.scorerPlayer) {
-
-        return [{
-            player: result.scorerPlayer,
-            team: result.scorerTeam || "",
-            minute: result.scorerMinute || ""
-        }];
-    }
-
-    return [];
 }
 
 
-function renderScorers(result) {
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
 
-    const scorers =
-        getScorers(result);
+function escapeHTML(value){
 
-    if (!scorers.length) {
+    return String(value ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
 
-        return `
-            <div class="no-scorer">
-                ⚽ No scorers recorded
-            </div>
-        `;
+}
+
+
+/* =========================================================
+   GET SCORERS
+========================================================= */
+
+function getScorers(match){
+
+    if(
+        Array.isArray(match.scorers) &&
+        match.scorers.length
+    ){
+
+        return match.scorers;
+
     }
 
-    return `
-        <div class="result-scorers">
+    if(match.scorer){
 
-            <div class="result-section-title">
+        return String(match.scorer)
+            .split(",")
+            .map(function(player){
+
+                return {
+                    player:player.trim(),
+                    minute:""
+                };
+
+            })
+            .filter(function(item){
+
+                return item.player;
+
+            });
+
+    }
+
+    return [];
+
+}
+
+
+/* =========================================================
+   RENDER SCORERS
+========================================================= */
+
+function renderScorers(match){
+
+    const scorers =
+        getScorers(match);
+
+    if(!scorers.length){
+        return "";
+    }
+
+
+    return `
+
+        <div class="match-scorers">
+
+            <div class="match-scorers-title">
                 ⚽ Scorers
             </div>
 
-            ${scorers.map(scorer => {
+            ${scorers.map(function(item){
 
-                let minute = "";
+                const player =
+                    escapeHTML(
+                        typeof item === "string"
+                        ? item
+                        : item.player || ""
+                    );
 
-                if (
-                    scorer.minute !== undefined &&
-                    scorer.minute !== null &&
-                    scorer.minute !== ""
-                ) {
-
-                    minute = `
-                        <span class="goal-minute">
-                            ${escapeHTML(scorer.minute)}'
-                        </span>
-                    `;
-                }
-
-                let team = "";
-
-                if (scorer.team) {
-
-                    team = `
-                        <span class="scorer-team">
-                            ${escapeHTML(
-                                getTeamName(scorer.team)
-                            )}
-                        </span>
-                    `;
-                }
+                const minute =
+                    escapeHTML(
+                        typeof item === "object"
+                        ? item.minute || ""
+                        : ""
+                    );
 
                 return `
-                    <div class="scorer-line">
 
-                        <span class="scorer-player">
-                            ${escapeHTML(scorer.player)}
+                    <div class="match-scorer">
+
+                        <span>
+                            ${player}
                         </span>
 
-                        ${team}
-
-                        ${minute}
+                        ${
+                            minute
+                            ? `<span>${minute}'</span>`
+                            : ""
+                        }
 
                     </div>
+
                 `;
 
             }).join("")}
 
         </div>
+
     `;
+
 }
 
 
@@ -246,21 +214,32 @@ function renderScorers(result) {
    MAN OF THE MATCH
 ========================================================= */
 
-function renderManOfMatch(result) {
+function renderManOfMatch(match){
 
-    const man =
-        result.manOfMatch ||
-        result.motm ||
-        "";
+    if(!match.manOfMatch){
+        return "";
+    }
 
-    if (!man) return "";
 
     return `
-        <div class="result-motm">
-            🏆 <strong>Man of the Match:</strong>
-            ${escapeHTML(man)}
+
+        <div class="match-motm">
+
+            ⭐
+            <span>
+                Man of the Match:
+            </span>
+
+            <strong>
+                ${escapeHTML(
+                    match.manOfMatch
+                )}
+            </strong>
+
         </div>
+
     `;
+
 }
 
 
@@ -268,24 +247,29 @@ function renderManOfMatch(result) {
    UPCOMING MATCHES
 ========================================================= */
 
-function renderUpcoming() {
+function renderUpcoming(){
 
-    const container =
-        document.getElementById("upcomingMatches") ||
-        document.getElementById("upcomingList");
+    const box =
+        document.getElementById(
+            "upcomingMatches"
+        );
 
-    if (!container) return;
+    if(!box){
+        return;
+    }
 
 
-    if (
-        !data.upcoming ||
-        data.upcoming.length === 0
-    ) {
+    const matches =
+        data.upcoming || [];
 
-        container.innerHTML = `
-            <div class="empty-state">
 
-                <div class="empty-icon">
+    if(!matches.length){
+
+        box.innerHTML = `
+
+            <div class="gfl-empty">
+
+                <div class="gfl-empty-icon">
                     📅
                 </div>
 
@@ -294,95 +278,145 @@ function renderUpcoming() {
                 </h3>
 
                 <p>
-                    New matches will appear here.
+                    Upcoming fixtures will appear here.
                 </p>
 
             </div>
+
         `;
 
         return;
+
     }
 
 
-    container.innerHTML =
-        data.upcoming.map(match => {
+    box.innerHTML =
+        matches.map(function(match){
 
             return `
-                <div class="upcoming-card">
 
-                    <div class="match-type">
-                        ${escapeHTML(
-                            typeLabel(match.type)
-                        )}
+                <div class="upcoming-match-card">
+
+                    <div class="upcoming-match-header">
+
+                        <span>
+                            ${escapeHTML(
+                                typeLabel(
+                                    match.type
+                                )
+                            )}
+                        </span>
+
+                        <span>
+                            ${escapeHTML(
+                                match.date || ""
+                            )}
+                        </span>
+
                     </div>
 
-                    <div class="upcoming-teams">
 
-                        <div class="upcoming-team">
-                            ${escapeHTML(match.home)}
-                        </div>
+                    <div class="upcoming-match-teams">
 
-                        <div class="vs">
+                        <strong>
+                            ${escapeHTML(
+                                match.home ||
+                                "Team 1"
+                            )}
+                        </strong>
+
+                        <span>
                             VS
-                        </div>
+                        </span>
 
-                        <div class="upcoming-team">
-                            ${escapeHTML(match.away)}
-                        </div>
+                        <strong>
+                            ${escapeHTML(
+                                match.away ||
+                                "Team 2"
+                            )}
+                        </strong>
 
                     </div>
 
-                    <div class="match-date">
-                        📅 ${escapeHTML(
-                            match.date || ""
-                        )}
-                    </div>
 
-                    <div class="match-time">
-                        ⏰ ${escapeHTML(
-                            match.time || ""
-                        )}
-                    </div>
+                    ${
+                        match.time
+                        ? `
+                            <div class="upcoming-match-time">
+
+                                🕐
+                                ${escapeHTML(
+                                    match.time
+                                )}
+
+                            </div>
+                        `
+                        : ""
+                    }
 
                 </div>
+
             `;
 
         }).join("");
+
 }
 
 
 /* =========================================================
    NORMAL MATCH RESULTS
+   TOUCHABLE MAIN CARD
 ========================================================= */
 
-function renderResults() {
+function renderResults(){
 
-    const container =
-        document.getElementById("matchResults") ||
-        document.getElementById("resultsList");
+    const box =
+        document.getElementById(
+            "resultsList"
+        );
 
-    if (!container) return;
+    if(!box){
+        return;
+    }
 
 
     const results =
         (data.results || [])
-        .filter(
-            result =>
-                cleanType(result.type) !== "friendly"
-        );
+        .filter(function(result){
+
+            return cleanType(
+                result.type
+            ) !== "friendly";
+
+        })
+        .sort(function(a,b){
+
+            return new Date(
+                b.date ||
+                b.createdAt ||
+                0
+            ) -
+            new Date(
+                a.date ||
+                a.createdAt ||
+                0
+            );
+
+        });
 
 
-    if (!results.length) {
+    if(results.length === 0){
 
-        container.innerHTML = `
-            <div class="empty-state">
+        box.innerHTML = `
 
-                <div class="empty-icon">
+            <div class="gfl-empty">
+
+                <div class="gfl-empty-icon">
                     🏆
                 </div>
 
                 <h3>
-                    No Match Results
+                    No Results Yet
                 </h3>
 
                 <p>
@@ -390,353 +424,41 @@ function renderResults() {
                 </p>
 
             </div>
-        `;
-
-        return;
-    }
-
-
-    container.innerHTML =
-        results.map(result => {
-
-            return `
-                <div class="result-card">
-
-                    <div class="result-top">
-
-                        <span class="result-type">
-                            ${escapeHTML(
-                                typeLabel(result.type)
-                            )}
-                        </span>
-
-                        <span class="result-date">
-                            ${escapeHTML(
-                                result.date ||
-                                formatShortDate(
-                                    result.createdAt
-                                )
-                            )}
-                        </span>
-
-                    </div>
-
-
-                    <div class="result-teams">
-
-                        <div class="result-team">
-                            ${escapeHTML(result.home)}
-                        </div>
-
-                        <div class="result-score">
-
-                            ${Number(
-                                result.homeScore || 0
-                            )}
-
-                            <span>-</span>
-
-                            ${Number(
-                                result.awayScore || 0
-                            )}
-
-                        </div>
-
-                        <div class="result-team">
-                            ${escapeHTML(result.away)}
-                        </div>
-
-                    </div>
-
-
-                    ${renderScorers(result)}
-
-                    ${renderManOfMatch(result)}
-
-                </div>
-            `;
-
-        }).join("");
-}
-
-
-/* =========================================================
-   FRIENDLY RESULTS
-   MAIN CARD + SEPARATE MATCH CARDS
-========================================================= */
-
-function renderFriendlyResults() {
-
-    const container =
-        document.getElementById("friendlyResults") ||
-        document.getElementById("friendlyResultList");
-
-    if (!container) return;
-
-
-    const friendlyResults =
-        (data.results || [])
-        .filter(
-            result =>
-                cleanType(result.type) === "friendly"
-        );
-
-
-    /* -----------------------------------------------------
-       NO RESULTS
-    ----------------------------------------------------- */
-
-    if (!friendlyResults.length) {
-
-        container.innerHTML = `
-
-            <div
-                class="friendly-main-card"
-                style="cursor:default;"
-            >
-
-                <div class="friendly-main-icon">
-                    🤝
-                </div>
-
-                <div class="friendly-main-info">
-
-                    <h3>
-                        Friendly Results
-                    </h3>
-
-                    <p>
-                        No friendly results yet
-                    </p>
-
-                </div>
-
-            </div>
 
         `;
 
         return;
+
     }
 
 
-    /* -----------------------------------------------------
-       GROUP BY DATE
-    ----------------------------------------------------- */
-
-    const grouped = {};
-
-
-    friendlyResults.forEach(result => {
-
-        const date =
-            result.date ||
-            formatShortDate(
-                result.createdAt
-            ) ||
-            "Unknown Date";
-
-
-        if (!grouped[date]) {
-            grouped[date] = [];
-        }
-
-
-        grouped[date].push(result);
-
-    });
-
-
-    /* -----------------------------------------------------
-       SORT DATES
-    ----------------------------------------------------- */
-
-    const dates =
-        Object.keys(grouped);
-
-
-    dates.sort((a, b) => {
-
-        const da = new Date(a);
-        const db = new Date(b);
-
-
-        if (
-            !isNaN(da.getTime()) &&
-            !isNaN(db.getTime())
-        ) {
-
-            return da - db;
-        }
-
-
-        return a.localeCompare(b);
-    });
-
-
-    /* -----------------------------------------------------
-       BUILD MATCH CARDS
-    ----------------------------------------------------- */
-
-    let cards = "";
-
-
-    dates.forEach(date => {
-
-        let dateTitle = date;
-
-
-        const parsed =
-            new Date(date);
-
-
-        if (!isNaN(parsed.getTime())) {
-
-            dateTitle =
-                parsed.toLocaleDateString(
-                    "en-US",
-                    {
-                        weekday: "long",
-                        day: "numeric",
-                        month: "long",
-                        year: "numeric"
-                    }
-                );
-        }
-
-
-        cards += `
-
-            <div class="friendly-date-group">
-
-                <div class="friendly-date-heading">
-                    📅 ${escapeHTML(dateTitle)}
-                </div>
-
-
-                <div class="friendly-match-list">
-
-                    ${grouped[date]
-                        .map(result => {
-
-                        return `
-
-                            <div
-                                class="friendly-result-card"
-                            >
-
-                                <div
-                                    class="friendly-result-header"
-                                >
-
-                                    <span
-                                        class="friendly-badge"
-                                    >
-                                        🤝 FRIENDLY
-                                    </span>
-
-                                    <span
-                                        class="friendly-time"
-                                    >
-                                        ${escapeHTML(
-                                            result.time || ""
-                                        )}
-                                    </span>
-
-                                </div>
-
-
-                                <div
-                                    class="friendly-result-teams"
-                                >
-
-                                    <div
-                                        class="friendly-team"
-                                    >
-                                        ${escapeHTML(
-                                            result.home
-                                        )}
-                                    </div>
-
-
-                                    <div
-                                        class="friendly-score"
-                                    >
-
-                                        ${Number(
-                                            result.homeScore || 0
-                                        )}
-
-                                        <span>
-                                            -
-                                        </span>
-
-                                        ${Number(
-                                            result.awayScore || 0
-                                        )}
-
-                                    </div>
-
-
-                                    <div
-                                        class="friendly-team"
-                                    >
-                                        ${escapeHTML(
-                                            result.away
-                                        )}
-                                    </div>
-
-                                </div>
-
-
-                                ${renderScorers(result)}
-
-                                ${renderManOfMatch(result)}
-
-                            </div>
-
-                        `;
-
-                    }).join("")}
-
-                </div>
-
-            </div>
-
-        `;
-    });
-
-
-    /* -----------------------------------------------------
-       MAIN CARD
-    ----------------------------------------------------- */
-
-    container.innerHTML = `
+    box.innerHTML = `
 
         <div
-            id="friendlyResultsToggle"
-            class="friendly-main-card"
+            id="matchResultsToggle"
+            class="match-results-main-card"
             role="button"
             tabindex="0"
-        >
+            aria-expanded="false">
 
-            <div class="friendly-main-icon">
-                🤝
+            <div class="match-results-icon">
+                🏆
             </div>
 
 
-            <div class="friendly-main-info">
+            <div class="match-results-info">
 
                 <h3>
-                    Friendly Results
+                    Match Results
                 </h3>
 
                 <p>
-                    ${friendlyResults.length}
+                    ${results.length}
                     completed
                     ${
-                        friendlyResults.length === 1
-                            ? "match"
-                            : "matches"
+                        results.length === 1
+                        ? "match"
+                        : "matches"
                     }
                 </p>
 
@@ -744,101 +466,525 @@ function renderFriendlyResults() {
 
 
             <div
-                class="friendly-main-arrow"
-                id="friendlyResultsArrow"
-            >
+                id="matchResultsArrow"
+                class="match-results-arrow">
+
                 ›
+
             </div>
 
         </div>
 
 
         <div
-            id="friendlyResultsContent"
-            class="friendly-results-content"
-            hidden
-        >
+            id="matchResultsContent"
+            class="match-results-content"
+            hidden>
 
-            ${cards}
+            ${renderNormalResultCards(results)}
 
         </div>
 
     `;
 
 
-    /* -----------------------------------------------------
-       TAP EVENT
-    ----------------------------------------------------- */
-
-    const button =
+    const toggle =
         document.getElementById(
-            "friendlyResultsToggle"
+            "matchResultsToggle"
         );
-
 
     const content =
         document.getElementById(
-            "friendlyResultsContent"
+            "matchResultsContent"
         );
-
 
     const arrow =
         document.getElementById(
-            "friendlyResultsArrow"
+            "matchResultsArrow"
         );
 
 
-    if (!button || !content) {
+    if(!toggle || !content){
         return;
     }
 
 
-    function toggle() {
+    function toggleResults(){
 
-        if (content.hidden) {
+        const isOpen =
+            !content.hasAttribute(
+                "hidden"
+            );
 
-            content.hidden = false;
 
-            if (arrow) {
+        if(isOpen){
 
-                arrow.style.transform =
-                    "rotate(90deg)";
-            }
+            content.setAttribute(
+                "hidden",
+                ""
+            );
 
-        } else {
+            toggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
 
-            content.hidden = true;
-
-            if (arrow) {
+            if(arrow){
 
                 arrow.style.transform =
                     "rotate(0deg)";
+
             }
+
         }
+        else{
+
+            content.removeAttribute(
+                "hidden"
+            );
+
+            toggle.setAttribute(
+                "aria-expanded",
+                "true"
+            );
+
+            if(arrow){
+
+                arrow.style.transform =
+                    "rotate(90deg)";
+
+            }
+
+        }
+
     }
 
 
-    button.addEventListener(
+    toggle.addEventListener(
         "click",
-        toggle
+        toggleResults
     );
 
 
-    button.addEventListener(
+    toggle.addEventListener(
         "keydown",
-        function(event) {
+        function(event){
 
-            if (
+            if(
                 event.key === "Enter" ||
                 event.key === " "
-            ) {
+            ){
 
                 event.preventDefault();
 
-                toggle();
+                toggleResults();
+
             }
+
         }
     );
+
+}
+
+
+/* =========================================================
+   NORMAL RESULT CARDS
+========================================================= */
+
+function renderNormalResultCards(results){
+
+    const groups = {};
+
+
+    results.forEach(function(result){
+
+        const date =
+            result.date ||
+            "Unknown Date";
+
+
+        if(!groups[date]){
+
+            groups[date] = [];
+
+        }
+
+
+        groups[date].push(result);
+
+    });
+
+
+    return Object.keys(groups)
+        .map(function(date){
+
+            const cards =
+                groups[date]
+                .map(function(result){
+
+                    const home =
+                        escapeHTML(
+                            result.home ||
+                            "Team 1"
+                        );
+
+                    const away =
+                        escapeHTML(
+                            result.away ||
+                            "Team 2"
+                        );
+
+
+                    return `
+
+                        <div class="match-result-card">
+
+                            <div class="match-result-header">
+
+                                <span class="match-result-badge">
+
+                                    ${escapeHTML(
+                                        typeLabel(
+                                            result.type ||
+                                            "match"
+                                        )
+                                    )}
+
+                                </span>
+
+
+                                <span class="match-result-time">
+
+                                    ${escapeHTML(
+                                        result.time ||
+                                        ""
+                                    )}
+
+                                </span>
+
+                            </div>
+
+
+                            <div class="match-result-teams">
+
+                                <div class="match-result-team">
+
+                                    ${home}
+
+                                </div>
+
+
+                                <div class="match-result-score">
+
+                                    ${Number(
+                                        result.homeScore ?? 0
+                                    )}
+
+                                    <span>
+                                        -
+                                    </span>
+
+                                    ${Number(
+                                        result.awayScore ?? 0
+                                    )}
+
+                                </div>
+
+
+                                <div class="match-result-team">
+
+                                    ${away}
+
+                                </div>
+
+                            </div>
+
+
+                            ${renderScorers(result)}
+
+                            ${renderManOfMatch(result)}
+
+                        </div>
+
+                    `;
+
+                })
+                .join("");
+
+
+            return `
+
+                <div class="match-date-group">
+
+                    <div class="match-date-heading">
+
+                        📅
+                        ${escapeHTML(
+                            formatShortDate(
+                                date
+                            )
+                        )}
+
+                    </div>
+
+
+                    <div class="match-result-list">
+
+                        ${cards}
+
+                    </div>
+
+                </div>
+
+            `;
+
+        })
+        .join("");
+
+}
+
+
+/* =========================================================
+   FRIENDLY RESULTS
+   CARD-BY-CARD STYLE
+========================================================= */
+
+function renderFriendlyResults(){
+
+    const box =
+        document.getElementById(
+            "friendlyResults"
+        );
+
+    if(!box){
+        return;
+    }
+
+
+    const results =
+        (data.results || [])
+        .filter(function(result){
+
+            return cleanType(
+                result.type
+            ) === "friendly";
+
+        })
+        .sort(function(a,b){
+
+            return new Date(
+                b.date ||
+                b.createdAt ||
+                0
+            ) -
+            new Date(
+                a.date ||
+                a.createdAt ||
+                0
+            );
+
+        });
+
+
+    if(results.length === 0){
+
+        box.innerHTML = `
+
+            <div class="gfl-empty">
+
+                <div class="gfl-empty-icon">
+                    🤝
+                </div>
+
+                <h3>
+                    No Friendly Results
+                </h3>
+
+                <p>
+                    Completed Friendly matches
+                    will appear here.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    box.innerHTML =
+        renderFriendlyResultCards(
+            results
+        );
+
+}
+
+
+/* =========================================================
+   FRIENDLY RESULT CARDS
+   SEPARATED BY DATE
+========================================================= */
+
+function renderFriendlyResultCards(results){
+
+    const groups = {};
+
+
+    results.forEach(function(result){
+
+        const date =
+            result.date ||
+            "Unknown Date";
+
+
+        if(!groups[date]){
+
+            groups[date] = [];
+
+        }
+
+
+        groups[date].push(result);
+
+    });
+
+
+    return Object.keys(groups)
+        .map(function(date){
+
+            const cards =
+                groups[date]
+                .map(function(result){
+
+                    const home =
+                        escapeHTML(
+                            result.home ||
+                            "Team 1"
+                        );
+
+                    const away =
+                        escapeHTML(
+                            result.away ||
+                            "Team 2"
+                        );
+
+
+                    return `
+
+                        <div class="friendly-result-card">
+
+                            <div class="friendly-result-top">
+
+                                <span class="friendly-result-label">
+
+                                    🤝 FRIENDLY
+
+                                </span>
+
+
+                                ${
+                                    result.time
+                                    ? `
+                                        <span class="friendly-result-time">
+
+                                            ${escapeHTML(
+                                                result.time
+                                            )}
+
+                                        </span>
+                                    `
+                                    : ""
+                                }
+
+                            </div>
+
+
+                            <div class="friendly-result-teams">
+
+                                <div class="friendly-result-team home">
+
+                                    <strong>
+                                        ${home}
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="friendly-result-score">
+
+                                    <span>
+                                        ${Number(
+                                            result.homeScore ?? 0
+                                        )}
+                                    </span>
+
+                                    <b>
+                                        -
+                                    </b>
+
+                                    <span>
+                                        ${Number(
+                                            result.awayScore ?? 0
+                                        )}
+                                    </span>
+
+                                </div>
+
+
+                                <div class="friendly-result-team away">
+
+                                    <strong>
+                                        ${away}
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            ${renderScorers(result)}
+
+                            ${renderManOfMatch(result)}
+
+                        </div>
+
+                    `;
+
+                })
+                .join("");
+
+
+            return `
+
+                <div class="friendly-date-group">
+
+                    <div class="friendly-date-heading">
+
+                        📅
+                        ${escapeHTML(
+                            formatShortDate(
+                                date
+                            )
+                        )}
+
+                    </div>
+
+
+                    <div class="friendly-result-list">
+
+                        ${cards}
+
+                    </div>
+
+                </div>
+
+            `;
+
+        })
+        .join("");
+
 }
 
 
@@ -846,22 +992,29 @@ function renderFriendlyResults() {
    LIVE MATCH
 ========================================================= */
 
-function renderLiveMatch() {
+function renderLiveMatch(){
 
-    const container =
-        document.getElementById("liveMatch") ||
-        document.getElementById("liveMatchContainer");
+    const box =
+        document.getElementById(
+            "liveMatchBox"
+        );
 
-    if (!container) return;
+    if(!box){
+        return;
+    }
 
 
-    if (!data.live) {
+    const match =
+        data.live;
 
-        container.innerHTML = `
 
-            <div class="empty-state live-empty">
+    if(!match){
 
-                <div class="empty-icon">
+        box.innerHTML = `
+
+            <div class="gfl-empty">
+
+                <div class="gfl-empty-icon">
                     ⚽
                 </div>
 
@@ -870,7 +1023,7 @@ function renderLiveMatch() {
                 </h3>
 
                 <p>
-                    There is currently no live match.
+                    A live match will appear here.
                 </p>
 
             </div>
@@ -878,116 +1031,98 @@ function renderLiveMatch() {
         `;
 
         return;
+
     }
 
 
-    const live = data.live;
+    const home =
+        escapeHTML(
+            match.home ||
+            "Team 1"
+        );
+
+    const away =
+        escapeHTML(
+            match.away ||
+            "Team 2"
+        );
 
 
-    const elapsed =
-        live.startedAt
-            ? Math.floor(
-                (Date.now() - live.startedAt)
-                / 1000
-            )
-            : 0;
+    box.innerHTML = `
 
+        <div class="live-match-display">
 
-    const minutes =
-        Math.floor(elapsed / 60);
+            <div class="live-match-status">
 
+                <span class="gfl-live-dot"></span>
 
-    const seconds =
-        elapsed % 60;
-
-
-    const clock =
-        String(minutes).padStart(2, "0") +
-        ":" +
-        String(seconds).padStart(2, "0");
-
-
-    container.innerHTML = `
-
-        <div class="live-card">
-
-            <div class="live-header">
-
-                <span class="live-badge">
-                    🔴 LIVE
-                </span>
-
-                <span class="live-type">
-                    ${escapeHTML(
-                        typeLabel(live.type)
-                    )}
-                </span>
+                LIVE
 
             </div>
 
 
-            <div class="live-clock">
-                ${clock}
-            </div>
-
-
-            <div class="live-teams">
+            <div class="live-match-teams">
 
                 <div class="live-team">
-                    ${escapeHTML(live.home)}
-                </div>
 
+                    <strong>
+                        ${home}
+                    </strong>
 
-                <div class="live-score">
-
-                    ${Number(
-                        live.homeScore || 0
-                    )}
-
-                    <span>-</span>
-
-                    ${Number(
-                        live.awayScore || 0
-                    )}
+                    <span>
+                        ${Number(
+                            match.homeScore || 0
+                        )}
+                    </span>
 
                 </div>
 
 
+                <div class="live-vs">
+                    -
+                </div>
+
+
                 <div class="live-team">
-                    ${escapeHTML(live.away)}
+
+                    <strong>
+                        ${away}
+                    </strong>
+
+                    <span>
+                        ${Number(
+                            match.awayScore || 0
+                        )}
+                    </span>
+
                 </div>
 
             </div>
 
 
             ${
-                live.scorer
-                    ? `
-                        <div class="live-scorer">
-                            ⚽ ${escapeHTML(
-                                live.scorer
-                            )}
-                        </div>
-                    `
-                    : ""
+                match.minute
+                ? `
+                    <div class="live-match-minute">
+
+                        ${escapeHTML(
+                            match.minute
+                        )}
+
+                    </div>
+                `
+                : ""
             }
 
 
-            ${
-                live.manOfMatch
-                    ? `
-                        <div class="live-motm">
-                            🏆 ${escapeHTML(
-                                live.manOfMatch
-                            )}
-                        </div>
-                    `
-                    : ""
-            }
+            ${renderScorers(match)}
+
+            ${renderManOfMatch(match)}
 
         </div>
 
     `;
+
 }
 
 
@@ -995,39 +1130,37 @@ function renderLiveMatch() {
    START MATCH
 ========================================================= */
 
-function startMatch(
-    home,
-    away,
-    type = "league"
-) {
+function startMatch(home, away){
 
     data.live = {
 
-        home: home,
+        id:Date.now(),
 
-        away: away,
+        home:home,
 
-        type: cleanType(type),
+        away:away,
 
-        homeScore: 0,
+        homeScore:0,
 
-        awayScore: 0,
+        awayScore:0,
 
-        scorer: "",
+        minute:"",
 
-        manOfMatch: "",
+        scorers:[],
 
-        startedAt: Date.now()
+        startedAt:Date.now()
+
     };
 
 
     saveData();
 
-    refreshHomepage();
+    renderLiveMatch();
 
     showNotification(
-        "Match started successfully!"
+        "Live match started"
     );
+
 }
 
 
@@ -1037,40 +1170,61 @@ function startMatch(
 
 function addGoal(
     team,
-    player = ""
-) {
+    player,
+    minute
+){
 
-    if (!data.live) return;
+    if(!data.live){
+        return;
+    }
 
 
-    if (team === "home") {
+    if(team === "home"){
 
         data.live.homeScore =
             Number(
                 data.live.homeScore || 0
             ) + 1;
+
     }
 
 
-    if (team === "away") {
+    if(team === "away"){
 
         data.live.awayScore =
             Number(
                 data.live.awayScore || 0
             ) + 1;
+
     }
 
 
-    if (player) {
+    if(player){
 
-        data.live.scorer =
-            player;
+        if(!Array.isArray(
+            data.live.scorers
+        )){
+
+            data.live.scorers = [];
+
+        }
+
+
+        data.live.scorers.push({
+
+            player:player,
+
+            minute:minute || ""
+
+        });
+
     }
 
 
     saveData();
 
     renderLiveMatch();
+
 }
 
 
@@ -1079,24 +1233,56 @@ function addGoal(
 ========================================================= */
 
 function saveLiveInfo(
-    scorer,
-    manOfMatch
-) {
+    home,
+    away,
+    homeScore,
+    awayScore,
+    minute,
+    scorers
+){
 
-    if (!data.live) return;
+    if(!data.live){
+
+        data.live = {
+
+            id:Date.now(),
+
+            startedAt:Date.now()
+
+        };
+
+    }
 
 
-    data.live.scorer =
-        scorer || "";
+    data.live.home =
+        home;
 
+    data.live.away =
+        away;
 
-    data.live.manOfMatch =
-        manOfMatch || "";
+    data.live.homeScore =
+        Number(
+            homeScore || 0
+        );
+
+    data.live.awayScore =
+        Number(
+            awayScore || 0
+        );
+
+    data.live.minute =
+        minute || "";
+
+    data.live.scorers =
+        Array.isArray(scorers)
+        ? scorers
+        : [];
 
 
     saveData();
 
     renderLiveMatch();
+
 }
 
 
@@ -1104,105 +1290,86 @@ function saveLiveInfo(
    STOP MATCH
 ========================================================= */
 
-function stopMatch() {
+function stopMatch(){
 
-    if (!data.live) return;
+    if(!data.live){
+        return;
+    }
 
 
-    const live = data.live;
+    const match =
+        data.live;
 
 
-    const result = {
+    data.results.push({
 
-        id:
-            Date.now().toString(36) +
-            Math.random()
-                .toString(36)
-                .slice(2, 7),
-
+        id:Date.now(),
 
         home:
-            live.home,
-
+            match.home ||
+            "Team 1",
 
         away:
-            live.away,
-
+            match.away ||
+            "Team 2",
 
         homeScore:
             Number(
-                live.homeScore || 0
+                match.homeScore || 0
             ),
-
 
         awayScore:
             Number(
-                live.awayScore || 0
+                match.awayScore || 0
             ),
-
 
         type:
-            cleanType(live.type),
-
-
-        scorer:
-            live.scorer || "",
-
-
-        scorerPlayer:
-            live.scorer || "",
-
-
-        scorerTeam:
-            "",
-
-
-        scorerMinute:
-            "",
-
-
-        scorers:
-            live.scorers || [],
-
-
-        manOfMatch:
-            live.manOfMatch || "",
-
+            match.type ||
+            "match",
 
         date:
-            formatShortDate(
-                new Date()
-            ),
-
+            match.date ||
+            new Date()
+                .toISOString()
+                .split("T")[0],
 
         time:
+            match.time ||
             new Date()
                 .toLocaleTimeString(
-                    "en-US",
+                    [],
                     {
-                        hour: "2-digit",
-                        minute: "2-digit"
+                        hour:"2-digit",
+                        minute:"2-digit"
                     }
                 ),
 
+        scorers:
+            Array.isArray(
+                match.scorers
+            )
+            ? match.scorers
+            : [],
+
+        scorer:
+            getScorers(match)
+                .map(function(item){
+
+                    return typeof item === "string"
+                        ? item
+                        : item.player || "";
+
+                })
+                .join(", "),
+
+        manOfMatch:
+            match.manOfMatch ||
+            "",
 
         createdAt:
-            Date.now(),
+            Date.now()
 
-
-        elapsed:
-            live.startedAt
-                ? Math.floor(
-                    (
-                        Date.now() -
-                        live.startedAt
-                    ) / 1000
-                )
-                : 0
-    };
-
-
-    data.results.push(result);
+    });
 
 
     data.live = null;
@@ -1210,12 +1377,16 @@ function stopMatch() {
 
     saveData();
 
-    refreshHomepage();
+    renderLiveMatch();
 
+    renderResults();
+
+    renderFriendlyResults();
 
     showNotification(
-        "Match stopped and result saved!"
+        "Match stopped and result saved"
     );
+
 }
 
 
@@ -1223,35 +1394,48 @@ function stopMatch() {
    ADD UPCOMING
 ========================================================= */
 
-function addUpcoming(
-    home,
-    away,
-    date,
-    time,
-    type = "friendly"
-) {
+function addUpcoming(match){
+
+    if(!match){
+        return;
+    }
+
+
+    if(!Array.isArray(
+        data.upcoming
+    )){
+
+        data.upcoming = [];
+
+    }
+
 
     data.upcoming.push({
 
         id:
-            Date.now().toString(36) +
-            Math.random()
-                .toString(36)
-                .slice(2, 7),
+            match.id ||
+            Date.now(),
 
-        home,
+        home:
+            match.home ||
+            "",
 
-        away,
+        away:
+            match.away ||
+            "",
 
-        date,
+        date:
+            match.date ||
+            "",
 
-        time,
+        time:
+            match.time ||
+            "",
 
         type:
-            cleanType(type),
+            match.type ||
+            "match"
 
-        createdAt:
-            Date.now()
     });
 
 
@@ -1259,10 +1443,10 @@ function addUpcoming(
 
     renderUpcoming();
 
-
     showNotification(
-        "Upcoming match added!"
+        "Upcoming match added"
     );
+
 }
 
 
@@ -1270,24 +1454,26 @@ function addUpcoming(
    DELETE UPCOMING
 ========================================================= */
 
-function deleteUpcoming(id) {
+function deleteUpcoming(id){
 
     data.upcoming =
-        data.upcoming.filter(
-            match =>
-                String(match.id) !==
-                String(id)
-        );
+        (data.upcoming || [])
+        .filter(function(match){
+
+            return String(match.id) !==
+                   String(id);
+
+        });
 
 
     saveData();
 
     renderUpcoming();
 
-
     showNotification(
-        "Upcoming match deleted."
+        "Upcoming match deleted"
     );
+
 }
 
 
@@ -1295,14 +1481,16 @@ function deleteUpcoming(id) {
    DELETE RESULT
 ========================================================= */
 
-function deleteResult(id) {
+function deleteResult(id){
 
     data.results =
-        data.results.filter(
-            result =>
-                String(result.id) !==
-                String(id)
-        );
+        (data.results || [])
+        .filter(function(result){
+
+            return String(result.id) !==
+                   String(id);
+
+        });
 
 
     saveData();
@@ -1311,10 +1499,10 @@ function deleteResult(id) {
 
     renderFriendlyResults();
 
-
     showNotification(
-        "Result deleted."
+        "Result deleted"
     );
+
 }
 
 
@@ -1322,15 +1510,16 @@ function deleteResult(id) {
    RESET ALL DATA
 ========================================================= */
 
-function resetAllData() {
+function resetAllData(){
 
     data = {
 
-        upcoming: [],
+        upcoming:[],
 
-        results: [],
+        results:[],
 
-        live: null
+        live:null
+
     };
 
 
@@ -1338,10 +1527,10 @@ function resetAllData() {
 
     refreshHomepage();
 
-
     showNotification(
-        "All football data cleared."
+        "All football data cleared"
     );
+
 }
 
 
@@ -1349,79 +1538,69 @@ function resetAllData() {
    NOTIFICATION
 ========================================================= */
 
-function showNotification(message) {
+function showNotification(message){
 
     let notification =
         document.getElementById(
-            "gelanNotification"
+            "gflNotification"
         );
 
 
-    if (!notification) {
+    if(!notification){
 
         notification =
-            document.createElement("div");
-
+            document.createElement(
+                "div"
+            );
 
         notification.id =
-            "gelanNotification";
+            "gflNotification";
 
 
         notification.style.position =
             "fixed";
 
-
-        notification.style.bottom =
-            "20px";
-
-
         notification.style.left =
             "50%";
 
+        notification.style.bottom =
+            "25px";
 
         notification.style.transform =
             "translateX(-50%)";
 
-
         notification.style.zIndex =
-            "99999";
-
+            "999999";
 
         notification.style.padding =
             "12px 18px";
 
-
         notification.style.borderRadius =
             "12px";
 
-
         notification.style.background =
-            "#101820";
+            "#071b16";
 
+        notification.style.border =
+            "1px solid rgba(0,255,157,.3)";
 
         notification.style.color =
             "#fff";
 
-
-        notification.style.border =
-            "1px solid rgba(255,255,255,.15)";
-
-
-        notification.style.boxShadow =
-            "0 8px 30px rgba(0,0,0,.4)";
-
-
         notification.style.fontSize =
-            "14px";
-
+            "12px";
 
         notification.style.fontWeight =
-            "600";
+            "800";
+
+        notification.style.boxShadow =
+            "0 10px 30px rgba(0,0,0,.4)";
 
 
         document.body.appendChild(
             notification
         );
+
     }
 
 
@@ -1429,79 +1608,92 @@ function showNotification(message) {
         message;
 
 
-    notification.style.display =
-        "block";
+    notification.style.opacity =
+        "1";
 
 
     clearTimeout(
-        window.gelanNotificationTimer
+        notification._timer
     );
 
 
-    window.gelanNotificationTimer =
-        setTimeout(
-            () => {
+    notification._timer =
+        setTimeout(function(){
 
-                notification.style.display =
-                    "none";
+            notification.style.opacity =
+                "0";
 
-            },
-            2500
-        );
+        },2200);
+
 }
 
 
 /* =========================================================
-   HOMEPAGE REFRESH
+   REFRESH EVERYTHING
 ========================================================= */
 
-function refreshHomepage() {
-
-    renderLiveMatch();
+function refreshHomepage(){
 
     renderUpcoming();
 
+    renderResults();
+
     renderFriendlyResults();
 
-    renderResults();
+    renderLiveMatch();
+
 }
 
 
 /* =========================================================
-   GLOBAL API
+   PUBLIC GELAN FL API
 ========================================================= */
 
 window.GelanFL = {
 
-    data,
+    data:data,
 
-    startMatch,
+    saveData:saveData,
 
-    addGoal,
+    renderUpcoming:
+        renderUpcoming,
 
-    saveLiveInfo,
+    renderResults:
+        renderResults,
 
-    stopMatch,
+    renderFriendlyResults:
+        renderFriendlyResults,
 
-    addUpcoming,
+    renderLiveMatch:
+        renderLiveMatch,
 
-    deleteUpcoming,
+    startMatch:
+        startMatch,
 
-    deleteResult,
+    addGoal:
+        addGoal,
 
-    resetAllData,
+    saveLiveInfo:
+        saveLiveInfo,
 
-    renderUpcoming,
+    stopMatch:
+        stopMatch,
 
-    renderResults,
+    addUpcoming:
+        addUpcoming,
 
-    renderFriendlyResults,
+    deleteUpcoming:
+        deleteUpcoming,
 
-    renderLiveMatch,
+    deleteResult:
+        deleteResult,
 
-    refreshHomepage,
+    resetAllData:
+        resetAllData,
 
-    saveData
+    refreshHomepage:
+        refreshHomepage
+
 };
 
 
@@ -1511,34 +1703,17 @@ window.GelanFL = {
 
 document.addEventListener(
     "DOMContentLoaded",
-    function() {
+    function(){
 
         refreshHomepage();
 
 
-        /* Live clock */
-
         setInterval(
-            function() {
+            function(){
 
                 renderLiveMatch();
 
-            },
-            1000
-        );
-
-
-        /*
-           Do NOT refresh Friendly Results here.
-           Otherwise the opened card would close again.
-        */
-
-        setInterval(
-            function() {
-
                 renderUpcoming();
-
-                renderResults();
 
             },
             3000
